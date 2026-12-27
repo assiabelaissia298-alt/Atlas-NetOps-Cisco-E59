@@ -119,29 +119,27 @@ Le score vaut 75. Le script signale donc une alerte aux seuils 80 et [100](captu
 
 ## Niveau 3 • Routeur IOS XE
 
-### 3.1 — Quels codes as-tu reçus pour deux créations successives ?
+### 3.1 — Que donnent deux créations successives ?
 
-<!-- Consigne les deux codes exacts. Vérifie si les deux appels ont réellement envoyé un PUT. -->
+Les lectures DevNet du 27 décembre ont renvoyé du HTML avec `404 Not Found` sur [le nom](captures/N3/01-nom-404.webp), [les interfaces](captures/N3/02-interfaces-404.webp) et [la racine RESTCONF](captures/N3/03-restconf-404.webp). Aucun PUT réel n’a été tenté pendant ces essais.
 
-À compléter.
+Dans la [séquence locale](captures/N3/essai-local.md), le premier `creer` trouve la cible absente. Le simulateur représente la création par **201**, puis le remplacement de cette même interface par **204**. Ces valeurs sont programmées dans le simulateur. Un serveur réel peut aussi renvoyer 200 pour un remplacement. Après la seconde exécution, il reste une seule `Loopback159`, avec la même adresse. C’est l’effet sur l’état final qui démontre l’idempotence.
 
-### 3.2 — Que changent PUT, PATCH et POST ?
+### 3.2 — Quand utiliser PUT, PATCH ou POST ?
 
-<!-- Précise qui choisit la ressource cible et si le corps décrit un remplacement complet ou une modification partielle. -->
+- **PUT** vise une adresse connue, ici `ietf-interfaces:interfaces/interface=Loopback159`. Il crée la ressource absente ou remplace son contenu.
+- **PATCH** décrit les modifications à apporter, par exemple une nouvelle description sans remplacer toutes les propriétés.
+- **POST** peut demander à la ressource parente de créer un élément. Répéter la demande ne garantit pas à lui seul le même résultat.
 
-À compléter.
+### 3.3 — Les deux API reposent-elles sur le même modèle YANG ?
 
-### 3.3 — Le même modèle YANG est-il utilisé en RESTCONF et NETCONF ?
+Dans les données du TP, oui. La structure de l’interface relève de `ietf-interfaces` et sa configuration IPv4 de `ietf-ip`. RESTCONF représente ici les données en JSON, NETCONF en XML. Dans les deux formats, la vérification porte sur `Loopback159`, sa description et `10.100.59.1` avec le masque `255.255.255.255`.
 
-<!-- Compare le nom, la description et l’IPv4 en JSON et XML. Cherche les modules ietf-interfaces et ietf-ip. -->
-
-À compléter.
+Le port 830 était inaccessible pendant l’essai. Le XML du plan B provient de [l’exemple E07](planb/netconf_loopback.xml), adapté à E59 en mémoire. Ce contrôle vérifie la cohérence des formats. Il ne démontre pas que le routeur réel a répondu.
 
 ### 3.4 — Que montre la CLI en SSH ?
 
-<!-- Copie ta sortie de show running-config interface Loopback1xx avant nettoyage. Commente l’adresse et le masque. -->
-
-À compléter.
+Le poste a atteint le port 22 et affiché l’invite de vérification de clé d’hôte. Aucune sortie authentifiée de `show running-config interface Loopback159` n’a été recueillie. Lors d’un essai réel, il faudra relever la description et l’adresse avant la suppression. Les valeurs attendues figurent ci-dessus.
 
 ## Niveau 4 • Datacenter ACI
 

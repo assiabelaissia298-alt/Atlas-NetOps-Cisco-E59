@@ -30,7 +30,7 @@ En mode DevNet (`PLAN_B=0`), renseigner uniquement dans `.env` les adresses HTTP
 | 0 · Postman | Envoyer les requêtes 1, 2, 7 puis 3 | [Six captures locales](captures/N0/) du 26 décembre. Cinq équipements, dont un injoignable. |
 | 1 · Inventaire | `python inventaire.py` | [Contrôle du CSV et des erreurs](captures/N1/controle-local.md) en plan B. |
 | 2 · Supervision | `python sante.py` | Score 75, 57 clients, trois incidents actifs. [Essai au seuil 100](captures/N2/seuil-100.md). |
-| 3 · IOS XE | Essais de lecture | Trois réponses HTTP 404. Voir le journal. |
+| 3 · IOS XE | `python routeur.py lire` | [Trois lectures HTTP 404](captures/N3/) sur DevNet. [Cycle de la Loopback](captures/N3/essai-local.md) testé localement. |
 | 4 · ACI | À réaliser | |
 | 5 · Orchestration | À réaliser | |
 
@@ -45,6 +45,12 @@ Pour reproduire le scénario sans compte Cisco, lancer `python outils/campus_loc
 ### Supervision
 
 `python sante.py` crée `rapport_sante.md` au seuil de 80. Pour reproduire le deuxième essai, exécuter `python sante.py --seuil 100` et ouvrir `rapport_sante_100.md`. La date de génération figure en haut du rapport. En plan B, les mesures elles-mêmes proviennent du jeu de données enregistré. Les sorties de travail sont ignorées par Git. Le dossier des preuves conserve une transcription du deuxième essai.
+
+### Routeur IOS XE
+
+Avec `PLAN_B=1`, exécuter `python routeur.py` pour afficher les interfaces, créer la Loopback locale, la relire et afficher son XML. Pour contrôler chaque étape, passer une action à la fois à `python routeur.py` dans l’ordre `lire`, `creer`, `creer`, `verifier`, `netconf`, `lire`, `supprimer`. La seconde création du niveau 3 sert à observer un remplacement.
+
+Les écritures réelles nécessitent une réservation autorisée, des lectures valides, la vérification des serveurs et l’activation explicite de `ECRITURES=E59` dans le fichier privé. La lecture NETCONF exige une clé d’hôte déjà vérifiée. L’interface de gestion est exclue des écritures. Une occupation inattendue du nom ou de l’adresse bloque la modification. En simulation, les changements vont dans `.etat_planb_E59.json`, jamais dans les réponses d’origine.
 
 ## Journal des indisponibilités
 
