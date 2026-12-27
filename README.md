@@ -28,7 +28,7 @@ En mode DevNet (`PLAN_B=0`), renseigner uniquement dans `.env` les adresses HTTP
 | Niveau | Action | Résultat et preuve |
 |---|---|---|
 | 0 · Postman | Envoyer les requêtes 1, 2, 7 puis 3 | [Six captures locales](captures/N0/) du 26 décembre. Cinq équipements, dont un injoignable. |
-| 1 · Inventaire | À réaliser | |
+| 1 · Inventaire | `python inventaire.py` | [Contrôle du CSV et des erreurs](captures/N1/controle-local.md) en plan B. |
 | 2 · Supervision | À réaliser | |
 | 3 · IOS XE | Essais de lecture | Trois réponses HTTP 404. Voir le journal. |
 | 4 · ACI | À réaliser | |
@@ -37,6 +37,10 @@ En mode DevNet (`PLAN_B=0`), renseigner uniquement dans `.env` les adresses HTTP
 ### Rejouer les requêtes Postman en local
 
 Pour reproduire le scénario sans compte Cisco, lancer `python outils/campus_local.py postman` et importer [01_LOCAL.json](outils/01_LOCAL.json) dans Postman Desktop. Conserver `http://127.0.0.1:8765` et **No Auth** pour la demande du jeton fictif. Exécuter 1, 2, 7 puis 3. Arrêter le serveur avec Ctrl+C. La commande `python outils/campus_local.py demo` rejoue aussi ces quatre échanges dans le terminal.
+
+### Inventaire du campus
+
+`python inventaire.py` affiche les cinq colonnes demandées et écrit `inventaire.csv` dans le dossier du projet. Le fichier est régénérable et exclu de Git. Un échec d’authentification arrête la lecture avant l’export. Un CSV existant peut alors dater d’une exécution précédente.
 
 ## Journal des indisponibilités
 

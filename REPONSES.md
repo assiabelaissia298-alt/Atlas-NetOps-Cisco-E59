@@ -71,29 +71,25 @@ Le code **200** décrit la réussite de la consultation. La valeur **Unreachable
 
 ## Niveau 1 • Inventaire Python
 
-### 1.1 — Pourquoi définir timeout ?
+### 1.1 — Pourquoi définir un délai ?
 
-<!-- Explique l’attente d’une réponse et ce que voit l’utilisateur si le serveur devient silencieux. -->
+Le délai de `commun.py` vaut 15 secondes. Avec Requests, il limite l’attente de connexion puis les périodes sans données pendant la lecture. Un échange peut durer plus de 15 secondes si des données arrivent régulièrement. Sans délai, un serveur silencieux pourrait bloquer tout l’inventaire.
 
-À compléter.
+### 1.2 — Quel est le rôle de raise_for_status() ?
 
-### 1.2 — Que fait raise_for_status() ?
+Cette méthode lève une exception `HTTPError` pour une réponse 4xx ou 5xx. Le programme peut alors afficher un message adapté avant de chercher `Token` ou `response`. Ainsi, un corps vide après un 401 ne conduit pas à une erreur JSON qui masquerait la cause initiale.
 
-<!-- Explique à quel moment on passe à la gestion d’erreur et pourquoi on le fait avant de lire le JSON. -->
+### 1.3 — Pourquoi utiliser .env ?
 
-À compléter.
+L’adresse et le compte de la réservation changent indépendamment du code. Le fichier local `.env` permet de les adapter et reste exclu de Git. Sur le poste de travail, `git check-ignore .env` a renvoyé `.env` et `git ls-files -- .env` n’a renvoyé aucune ligne. Le dépôt contient seulement le modèle `.env.exemple` avec les champs d’accès vides.
 
-### 1.3 — Pourquoi .env ?
+### 1.4 — Quel risque présente verify=False ?
 
-<!-- Distingue la configuration privée du modèle public et vérifie git check-ignore .env. -->
+Désactiver la vérification du certificat empêche de confirmer l’identité du serveur. Une connexion chiffrée pourrait alors aboutir chez un intermédiaire et lui transmettre le mot de passe ou le jeton. Les appels HTTPS du projet exigent `VERIFIER_TLS=1`.
 
-À compléter.
+### Contrôle de l’export
 
-### 1.4 — Quel risque présente verify=False en production ?
-
-<!-- Distingue le chiffrement et la vérification de l’identité du serveur. -->
-
-À compléter.
+Le script écrit une ligne par équipement en conservant l’ordre de la réponse. Avec les données fournies, l’export contient cinq lignes de données et une ligne d’en-tête. Le séparateur est le point-virgule. Le [contrôle local](captures/N1/controle-local.md) précise aussi comment le traitement du 401 a été testé.
 
 ## Niveau 2 • Supervision
 
