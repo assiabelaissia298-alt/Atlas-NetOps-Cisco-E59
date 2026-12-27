@@ -5,6 +5,16 @@ Virtualisation des réseaux · Décembre 2026
 
 Le campus, le routeur de site et le datacenter sont les trois périmètres du projet. Le [carnet de réponses](REPONSES.md) relie les observations aux requêtes et aux données utilisées.
 
+## Vérification rapide sur un poste déjà équipé
+
+Sous PowerShell, depuis le dossier du projet, lancer la commande suivante.
+
+```powershell
+.\venv\Scripts\python.exe .\outils\verifier_local.py
+```
+
+Cette commande impose le plan B dans une copie temporaire, sans copier le fichier `.env`. Elle exécute les dix tests, produit l’inventaire et les deux rapports, puis rejoue le déploiement et le nettoyage. Le dossier local `resultats_locaux/` contient les trois sorties de la dernière exécution. Il est exclu de Git. La commande ne touche ni à la sandbox ni à l’état de travail du simulateur.
+
 ## Installation
 
 Python 3.10 ou plus. Depuis la racine du dépôt, sur un nouveau poste Windows avec PowerShell, exécuter une seule fois les commandes suivantes.
@@ -32,7 +42,7 @@ En mode DevNet (`PLAN_B=0`), renseigner uniquement dans `.env` les adresses HTTP
 | 2 · Supervision | `python sante.py` | Score 75, 57 clients, trois incidents actifs. [Essai au seuil 100](captures/N2/seuil-100.md). |
 | 3 · IOS XE | `python routeur.py lire` | [Trois lectures HTTP 404](captures/N3/) sur DevNet. [Cycle de la Loopback](captures/N3/essai-local.md) testé localement. |
 | 4 · ACI | `python datacenter.py lister` | [Simulation du tenant et de sa recréation](captures/N4/essai-local.md). Session APIC et captures réelles à faire. |
-| 5 · Orchestration | À réaliser | |
+| 5 · Orchestration | `python atlas.py -h` | [Deux déploiements et nettoyage simulés](captures/N5/essai-local.md) · [Vidéo à préparer](captures/N5/demonstration.md). |
 
 ### Rejouer les requêtes Postman en local
 
@@ -58,6 +68,12 @@ En local, `python datacenter.py` liste les tenants, applique le modèle complet 
 
 Le plan B du datacenter sert ici d’entraînement. Aucune panne de l’APIC n’a été observée. Pour valider cette partie en réel, tester d’abord le dossier APIC dans Postman, relever les objets dans l’interface du tenant, puis conserver des captures avant suppression et après recréation. Nettoyer et vérifier l’absence du tenant en fin de séance.
 
+### Outil unique et tests
+
+Les commandes `python atlas.py inventaire` et `python atlas.py sante` reprennent les niveaux 1 et 2. Pour le cycle des deux objets, exécuter `python atlas.py etat`, puis `python atlas.py deployer` deux fois, contrôler avec `python atlas.py etat`, lancer `python atlas.py nettoyer` et terminer par `python atlas.py etat`. Si une lecture échoue, l’état reste inconnu. Contrôler toute modification partielle avant de poursuivre.
+
+En plan B, `python -m unittest -b -v` lance les dix tests hors ligne. Ils sont également compatibles avec la collecte par pytest. Les résultats consignés ici ont été obtenus avec unittest. La démonstration finale demandée par le cours dure cinq minutes sur les sandboxes réelles. Voir le [déroulé et les preuves à réunir](captures/N5/demonstration.md).
+
 ## Journal des indisponibilités
 
 Les heures correspondent à l’horloge du poste de travail au Maroc. Les essais du 27 décembre concernent les services DevNet. Les captures locales du 26 décembre documentent l’entraînement avec les données fournies.
@@ -78,6 +94,7 @@ Seuls `Loopback159` (`10.100.59.1/32`) et le tenant `Atlas-E59` sont prévus. Ap
 | Séance | Périmètre | Résultat |
 |---|---|---|
 | 27/12/2026 | Essais DevNet documentés ci-dessus | Aucune création observée. Aucune suppression envoyée. |
+| 27/12/2026 | Simulation E59, copie de test | Après nettoyage, la Loopback et le tenant sont absents. Un second nettoyage ne provoque aucune erreur. |
 
 ## Sources et méthode
 

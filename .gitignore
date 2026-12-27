@@ -17,3 +17,4 @@ rapport_sante*.md
 simulation_*.json
 *.pem
 *.key
+/resultats_locaux/

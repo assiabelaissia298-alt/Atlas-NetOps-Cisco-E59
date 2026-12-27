@@ -168,5 +168,18 @@ Au niveau 3, la cible est une interface déterminée d’un routeur. Le programm
 
 ## Niveau 5 • Démonstration
 
-Décrire l’état initial, les deux déploiements, la relecture et le nettoyage. Inscrire les écarts éventuels.
+### Déploiement, relance et nettoyage
 
+Le [journal de répétition](captures/N5/essai-local.md) montre les étapes obtenues avec `PLAN_B=1`.
+
+| Commande | Loopback159 | Atlas-E59 |
+|---|---|---|
+| `etat` initial | Absente | Absent |
+| `deployer` | Créée et relue à l’adresse 10.100.59.1/32 | Créé, cinq objets principaux relus |
+| `deployer`, deuxième passage | Déjà présente, pas de nouveau PUT | Déjà présent, pas de nouveau POST de configuration |
+| `etat` | Conforme | Conforme |
+| `nettoyer` puis `etat` | Absence vérifiée | Absence vérifiée |
+
+L’orchestrateur commence par examiner les deux ressources. Il s’arrête en cas de conflit et ne crée que les éléments manquants. On peut ainsi reprendre un déploiement interrompu sans dupliquer la partie déjà réussie. Le test de répétition contrôle que les fonctions d’écriture ne sont pas rappelées au second passage.
+
+Les [tests automatiques](test_atlas.py) vérifient aussi qu’une deuxième demande de nettoyage est sans effet et qu’un objet modifié est préservé. Ces résultats restent locaux. La [démonstration sur les sandboxes](captures/N5/demonstration.md) reste à réaliser.
