@@ -1,53 +1,73 @@
-# Atlas Distribution • Carnet des 21 questions
+# Atlas Distribution · Carnet de réponses
 
-Remplacer les invites par tes explications et tes mesures. Indiquer la source des observations.
+**Assia Belaissia · E59**  
+Les [incidents sur les sandboxes](README.md#journal-des-indisponibilités) sont consignés à part. Les mesures du campus ci-dessous proviennent du plan B.
 
 ## Niveau 0 • Postman • Catalyst Center
 
-### 0.1 — Quelle méthode demande le jeton et pourquoi ?
+Le 26 décembre 2026, le simulateur local a servi à comparer quatre requêtes. Le 27 décembre, la demande de jeton sur DevNet a échoué avant la lecture de l’inventaire.
 
-<!-- Vérifie le verbe de la requête 1. Distingue l'émission d'un jeton de la lecture d'une ressource. -->
+### 0.1 — Pourquoi POST pour le jeton ?
 
-À compléter.
+La [première requête](captures/N0/01-post.webp) demande au serveur d’émettre un jeton. L’API prévoit `POST /dna/system/api/v1/auth/token` pour cette opération. Un GET sert ici à consulter des ressources existantes. Sur DevNet, la demande utilise Basic Auth sur HTTPS. Le simulateur local accepte une requête sans identifiants et renvoie [un jeton fictif](captures/N0/02-jeton-masque.webp), masqué sur la capture.
 
-### 0.2 — Où passe le jeton ? Que faire à son expiration ?
+### 0.2 — Où passe le jeton ?
 
-<!-- Compare les en-têtes des requêtes 2 et 7. Explique comment obtenir un nouveau jeton. -->
+Postman récupère le champ `Token` puis envoie sa valeur dans l’en-tête `X-Auth-Token` des requêtes suivantes. En cas d’expiration, il faut demander un nouveau jeton, mettre à jour la variable et relancer la lecture. La seule présence de l’en-tête ne garantit pas la validité du jeton.
 
-À compléter.
+### 0.3 — Combien d’équipements sont joignables ?
 
-### 0.3 — Combien d'équipements et lesquels sont injoignables ?
+L’[inventaire affiché](captures/N0/03-inventaire.webp) contient cinq équipements. Quatre sont joignables. Le commutateur d’accès **atlas-acc-02** (`10.10.20.82`) est le seul dont `reachabilityStatus` vaut `Unreachable`. Le filtre par nom confirme cette observation dans le [jeu de données fourni](planb/dnac_network_device.json).
 
-<!-- Note la source et la date. Compte les éléments de response et vérifie si la liste est paginée. Relève hostname et reachabilityStatus. -->
+### 0.4 — Que signifie l’erreur volontaire ?
 
-À compléter.
+Le [GET sans jeton](captures/N0/04-sans-jeton.webp) renvoie **401 Unauthorized** et le message « Jeton absent ou incorrect (simulation locale). » Le serveur répond et refuse l’accès à la liste. Le 401 reçu sur DevNet intervient à une autre étape, dès la demande du jeton par POST. Ce sont deux essais distincts.
 
-### 0.4 — Quel code reçoit la requête sans jeton ? Que signifie-t-il ?
+### 0.5 — Comment lire les codes HTTP ?
 
-<!-- Note le vrai code de la requête 7. Explique la différence avec un délai dépassé. -->
+| Code | Interprétation | Exemple |
+|---|---|---|
+| 200 OK | La requête a abouti. | Lecture de l’inventaire. |
+| 201 Created | Une nouvelle ressource a été créée. | Première création possible d’une interface. |
+| 204 No Content | L’opération a réussi et la réponse ne contient pas de corps. | Suppression possible d’une interface. |
+| 401 Unauthorized | L’authentification est absente ou refusée. | Lecture sans jeton. |
+| 404 Not Found | Le serveur n’a pas trouvé la ressource demandée. | Réponse HTML reçue sur le chemin RESTCONF. |
 
-À compléter.
+Les exemples 201 et 204 illustrent le protocole. Aucune création réelle n’a été constatée lors de ces essais.
 
-### 0.5 — Que signifient 200, 201, 204, 401 et 404 ?
+### 0.6 — Comment lire un équipement dans le JSON ?
 
-<!-- Donne pour chaque code une phrase et un exemple possible dans le projet. -->
+`response` contient une liste. Chaque objet comporte notamment `hostname` pour le nom, `managementIpAddress` pour l’IP de gestion et `reachabilityStatus` pour l’état de joignabilité.
 
-À compléter.
+### Analyse d’un échange réussi
 
-### 0.6 — Quelle clé porte la liste et quels sont trois champs d'un équipement ?
+[Requête filtrée](captures/N0/05-filtre.webp) · [Résultat Postman](captures/N0/06-resultat.webp) · Simulation locale du 26 décembre
 
-<!-- Ouvre le premier élément de la liste dans Body. Conserve les majuscules des noms de champs. -->
+| Élément | Observation |
+|---|---|
+| Méthode | `GET`, lecture sans modification. |
+| URL | `http://127.0.0.1:8765/dna/intent/api/v1/network-device?hostname=atlas-acc-02` |
+| Paramètre | `hostname` sélectionne le commutateur recherché. |
+| En-têtes | `Accept: application/json` et `X-Auth-Token: [masqué]`. |
+| Corps de la requête | Vide. |
+| Réponse | `200 OK` en 31 ms. La liste `response` contient un seul équipement. |
 
-À compléter.
+Extrait des champs utiles de la réponse locale, également présents dans le fichier fourni.
 
-### Preuve complémentaire — Décrire un échange réussi
+```json
+{
+  "response": [
+    {
+      "hostname": "atlas-acc-02",
+      "managementIpAddress": "10.10.20.82",
+      "role": "ACCESS",
+      "reachabilityStatus": "Unreachable"
+    }
+  ]
+}
+```
 
-- Méthode et rôle
-- URL, chemin et paramètres
-- En-têtes et type d’authentification, valeurs secrètes masquées
-- Code et signification
-- Corps, clé utile, extrait expurgé et conclusion
-- Capture et mode utilisé
+Le code **200** décrit la réussite de la consultation. La valeur **Unreachable** décrit la difficulté du contrôleur à joindre le commutateur. Un inventaire peut donc être lu avec succès et signaler une panne.
 
 ## Niveau 1 • Inventaire Python
 

@@ -1,46 +1,64 @@
-# Atlas Distribution • Assia Belaissia • E59
+# Atlas Distribution · NetOps Cisco
+
+**Assia Belaissia · E59 · GSR2 · ENSA de Tanger**  
+Virtualisation des réseaux · Décembre 2026
+
+Le campus, le routeur de site et le datacenter sont les trois périmètres du projet. Le [carnet de réponses](REPONSES.md) relie les observations aux requêtes et aux données utilisées.
 
 ## Installation
 
-Dans le dossier atlas, créer un environnement Python ≥ 3.10 avec `python -m venv venv`.
-Sous Windows, ouvrir cmd et utiliser `venv\Scripts\activate.bat`.
-Sous Linux, utiliser `python3 -m venv venv` puis `source venv/bin/activate`.
-Exécuter `python -m pip install -r requirements.txt`.
-Copier .env.exemple vers .env sans remplacer les éventuels réglages privés déjà en place.
+Python 3.10 ou plus. Depuis la racine du dépôt, sur un nouveau poste Windows avec PowerShell, exécuter une seule fois les commandes suivantes.
+
+```powershell
+python -m venv venv
+.\venv\Scripts\python.exe -m pip install -r requirements.txt
+if (-not (Test-Path .env)) { Copy-Item .env.exemple .env }
+```
+
+Sous Linux ou macOS, utiliser `python3 -m venv venv`, `source venv/bin/activate`, puis `python -m pip install -r requirements.txt`. Copier `.env.exemple` vers `.env` seulement si ce dernier n’existe pas encore.
 
 ## Configuration
 
-Les variables DNAC_URL et APIC_URL utilisent https://. XE_HOST reçoit le nom d’hôte seul.
-Les paires USER et PASSWORD correspondent aux comptes de la session de laboratoire.
-Garder les valeurs secrètes hors du dépôt. Vérifier les droits et l’identité du serveur avant toute modification.
+Le modèle démarre en lecture locale avec `ETUDIANT=E59`, `PLAN_B=1`, `VERIFIER_TLS=1` et `ECRITURES` vide. Le plan B lit les réponses enregistrées dans [planb/](planb/). Il ne valide ni les identifiants Cisco ni la disponibilité d’un équipement.
 
-- PLAN_B=1 utilise les fichiers fournis. Toute modification simulée doit être signalée.
-- PLAN_B=0 utilise les API de la session Cisco.
-- Dans les exemples guidés, ECRITURES reste vide en lecture. La valeur E59 permet les écritures Python uniquement lorsqu’elles sont autorisées sur la cible vérifiée.
+En mode DevNet (`PLAN_B=0`), renseigner uniquement dans `.env` les adresses HTTPS `DNAC_URL` et `APIC_URL`, le nom d’hôte `XE_HOST` sans protocole et les identifiants des sessions actives. Conserver la vérification TLS. Vérifier que `git check-ignore .env` renvoie `.env`. Ne jamais publier les mots de passe, cookies ou jetons de session.
 
-## Commandes testées
+## Parcours et résultats
 
-Compléter cette section à chaque niveau. Indiquer le mode et les limites observées.
+| Niveau | Action | Résultat et preuve |
+|---|---|---|
+| 0 · Postman | Envoyer les requêtes 1, 2, 7 puis 3 | [Six captures locales](captures/N0/) du 26 décembre. Cinq équipements, dont un injoignable. |
+| 1 · Inventaire | À réaliser | |
+| 2 · Supervision | À réaliser | |
+| 3 · IOS XE | Essais de lecture | Trois réponses HTTP 404. Voir le journal. |
+| 4 · ACI | À réaliser | |
+| 5 · Orchestration | À réaliser | |
 
-| Niveau | Commande | Résultat | Preuve |
+### Rejouer les requêtes Postman en local
+
+Pour reproduire le scénario sans compte Cisco, lancer `python outils/campus_local.py postman` et importer [01_LOCAL.json](outils/01_LOCAL.json) dans Postman Desktop. Conserver `http://127.0.0.1:8765` et **No Auth** pour la demande du jeton fictif. Exécuter 1, 2, 7 puis 3. Arrêter le serveur avec Ctrl+C. La commande `python outils/campus_local.py demo` rejoue aussi ces quatre échanges dans le terminal.
+
+## Journal des indisponibilités
+
+Les heures correspondent à l’horloge du poste de travail au Maroc. Les essais du 27 décembre concernent les services DevNet. Les captures locales du 26 décembre documentent l’entraînement avec les données fournies.
+
+| Date et heure | Service et action | Observation | Décision |
 |---|---|---|---|
-| 0 | Postman | | |
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-| 4 | | | |
-| 5 | | | |
+| 27/12/2026 · 15 h 04 à 16 h 25 | Catalyst Center Always On, quatre lancements | Réservation `Active` mais `Authentication failed` dans I/O. L’écran de connexion affiche `Login Failed`. | L’activation de la réservation ne garantit pas l’accès au contrôleur. |
+| 27/12/2026 · même séance | Catalyst Center, `POST /dna/system/api/v1/auth/token` dans Postman | `401 Unauthorized`. Aucun jeton Cisco obtenu. | Poursuivre l’inventaire et la supervision sur les réponses du plan B. |
+| 27/12/2026 · 17 h 35 à 17 h 40 | Catalyst 8000v Always On, GET du nom, des interfaces puis de `/restconf` sur HTTPS 443 | `404 Not Found`, corps HTML pour les trois lectures. | Aucune configuration reçue. Utiliser les fichiers RESTCONF fournis. |
+| 27/12/2026 · 17 h 43 à 17 h 45 | Tests TCP et ouverture SSH | Port 830, `TcpTestSucceeded : False`. Port 22, `TcpTestSucceeded : True`. SSH présente la clé d’hôte. | NETCONF inaccessible depuis ce poste pendant le test. L’invite SSH ne démontre pas une connexion authentifiée. |
 
-## Journal des indisponibilités réelles
+Ces observations ne suffisent pas à identifier la cause du refus ni à conclure à une panne générale. Le bandeau qui cite Secure Firewall Management Center concerne un autre service.
 
-| Date, heure et fuseau | Sandbox et action | Message exact sans secret | Solution et contrôle restant |
-|---|---|---|---|
+## Objets réservés à E59 et nettoyage
 
-## Nettoyage de chaque séance
+Seuls `Loopback159` (`10.100.59.1/32`) et le tenant `Atlas-E59` sont prévus. Après chaque écriture, relire l’état. En fin de séance, retirer uniquement les objets personnels et vérifier leur absence.
 
-| Date | Objet personnel | Vérification après suppression | Résultat |
-|---|---|---|---|
+| Séance | Périmètre | Résultat |
+|---|---|---|
+| 27/12/2026 | Essais DevNet documentés ci-dessus | Aucune création observée. Aucune suppression envoyée. |
 
-## Aides et sources utilisées
+## Sources et méthode
 
-À compléter selon les consignes du cours.
+Énoncé *Projet NetOps Cisco – Atlas Distribution*, module `commun.py` et données du plan B fournis par le formateur. Les captures Postman proviennent des manipulations de l’étudiante. L’atelier local, la mise en forme des réponses, le développement Python et les tests hors ligne ont bénéficié d’une assistance ChatGPT / Codex. Toute simulation est identifiée séparément des essais sur DevNet.
