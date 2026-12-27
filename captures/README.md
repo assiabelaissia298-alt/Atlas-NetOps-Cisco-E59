@@ -65,6 +65,13 @@ Postman local le 26 décembre. Les trois dernières images montrent le refus sur
 ## N1 · Inventaire Python
 
 <details>
+<summary>27/12/2026 · 20 h 45 · Exécution personnelle en mode DEVNET, arrêt au contrôle TLS</summary>
+
+![Message de vérification TLS du script](N1/04-inventaire-tls.webp)
+
+</details>
+
+<details>
 <summary>27/12/2026 · 20 h 42 · Nouvelle réservation Catalyst Center, échec dans I/O</summary>
 
 ![Authentication failed dans Quick Access](N1/03-catalyst-2042.webp)

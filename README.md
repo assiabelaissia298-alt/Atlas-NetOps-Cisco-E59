@@ -7,7 +7,7 @@ Le campus, le routeur de site et le datacenter sont les trois périmètres du pr
 
 J’ai exécuté les six niveaux en plan B sur mon poste. Le cas le plus parlant est celui du commutateur **atlas-acc-02**. L’inventaire le signale comme injoignable et l’incident P1 reprend son adresse. La supervision permet donc de passer d’une liste à une priorité d’intervention.
 
-[30 captures classées](captures/README.md) · [Conformité à l’énoncé](CONFORMITE.md) · [Guide de la vidéo](captures/N5/demonstration.md)
+[31 captures classées](captures/README.md) · [Conformité à l’énoncé](CONFORMITE.md) · [Guide de la vidéo](captures/N5/demonstration.md)
 
 **Périmètre des résultats.** Mes essais réels ont rencontré des erreurs sur Catalyst Center et IOS XE. Sur ACI, l’interface web était accessible, mais Python et Postman ont refusé le certificat TLS. Les créations, suppressions et relectures présentées ici sont locales. Les dix tests ont réussi sur mon poste avec unittest et pytest.
 
@@ -101,7 +101,8 @@ Les heures correspondent à l’horloge du poste de travail au Maroc. Les essais
 | 27/12/2026 · même séance | Catalyst Center, `POST /dna/system/api/v1/auth/token` dans Postman | `401 Unauthorized`. Aucun jeton Cisco obtenu. | Poursuivre l’inventaire et la supervision sur les réponses du plan B. |
 | 27/12/2026 · 17 h 35 à 17 h 40 | Catalyst 8000v Always On, GET du nom, des interfaces puis de `/restconf` sur HTTPS 443 | `404 Not Found`, corps HTML pour les trois lectures. | Aucune configuration reçue. Utiliser les fichiers RESTCONF fournis. |
 | 27/12/2026 · 17 h 43 à 17 h 45 | Tests TCP et ouverture SSH | Port 830, `TcpTestSucceeded : False`. Port 22, `TcpTestSucceeded : True`. SSH présente la clé d’hôte. | NETCONF inaccessible depuis ce poste pendant le test. L’invite SSH ne démontre pas une connexion authentifiée. |
-| 27/12/2026 · 20 h 42 | Catalyst Center Always On, [nouvelle réservation](captures/N1/03-catalyst-2042.webp) | `Authentication failed` dans I/O → Quick Access. | Même message que dans l’après-midi. Ce constat du portail est distinct du test Python avec mot de passe volontairement erroné. |
+| 27/12/2026 · 20 h 42 | Catalyst Center Always On, [nouvelle réservation](captures/N1/03-catalyst-2042.webp) | `Authentication failed` dans I/O → Quick Access. | Même message que dans l’après-midi. Le portail signale un échec sans en préciser la cause. |
+| 27/12/2026 · 20 h 45 | Catalyst Center, [inventaire.py en mode DEVNET](captures/N1/04-inventaire-tls.webp) | `Certificat TLS non validé. Vérifie le nom et le certificat du labo.` | Arrêt avant l’authentification HTTP. Aucun inventaire distant récupéré. Le 401 Postman correspond à un autre essai. |
 
 Le 27/12/2026, la [réservation ACI Simulator Always On](captures/N4/00-reservation.webp) apparaît active avec le statut `OK` dans I/O. Cette étape confirme le lancement du laboratoire. J’ai ensuite ouvert System → Dashboard. Edge affichait « Not secure ». Lors du contrôle suivant, Python a refusé le certificat. La consultation du tableau de bord ne confirme ni l’accès API ni la création du tenant.
 

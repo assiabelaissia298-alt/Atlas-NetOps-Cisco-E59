@@ -21,4 +21,4 @@ La commande `python -m unittest -v test_inventaire` vérifie que le CSV se relit
 
 Le second test remplace la réponse HTTP par un refus 401, puis reproduit un délai dépassé et une erreur de connexion. Le gestionnaire affiche pour le premier cas `HTTP 401 : identifiants refusés ou jeton expiré (POST)`. Aucun identifiant n’est envoyé.
 
-**Limite de la preuve.** En plan B, les champs de connexion sont ignorés. Ce test vérifie le traitement des erreurs dans le programme. Les captures demandées d’une exécution personnelle sur le contrôleur et d’un refus avec un mot de passe erroné restent à fournir si l’accès revient.
+**Limite de la preuve.** En plan B, les champs de connexion sont ignorés. Ce test vérifie le traitement des erreurs dans le programme. Lors de mon [essai sur DevNet](04-inventaire-tls.webp) du 27 décembre, la vérification du certificat a interrompu le script avant l’authentification. Cette capture montre la gestion d’une erreur TLS. Elle ne permet pas de conclure sur la validité des identifiants.
