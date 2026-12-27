@@ -143,29 +143,28 @@ Le poste a atteint le port 22 et affiché l’invite de vérification de clé d�
 
 ## Niveau 4 • Datacenter ACI
 
-### 4.1 — Que fait le second déploiement ?
+### 4.1 — Quel est l’effet du deuxième déploiement ?
 
-<!-- Compare le nombre de tenants et les objets avant et après. Explique l’intérêt d’une relance. -->
+Dans l’[essai en plan B](captures/N4/essai-local.md), la liste passe de six à sept tenants au premier déploiement. Elle reste à sept au deuxième. Le tenant `Atlas-E59` conserve les mêmes cinq objets principaux. La répétition du modèle donne le même état final. Cette propriété permet de relancer l’automatisation sans créer un doublon. Le test de suppression puis recréation retrouve les mêmes objets. Le nettoyage ramène le total à six.
 
-À compléter.
+### 4.2 — Comment fonctionne le contrat ?
 
-### 4.2 — Qui fournit et qui consomme le contrat ? Le flux HTTP passe-t-il ?
+L’EPG **web** consomme le contrat `web-vers-db` via `fvRsCons`. L’EPG **db** le fournit via `fvRsProv`. Le sujet `sql` utilise le filtre `postgresql`, limité au protocole TCP et au port de destination 5432. Une connexion HTTP classique sur TCP 80 ne correspond donc pas à la règle. Dans le scénario du projet, aucun autre contrat ne l’autorise. C’est une analyse de la politique définie, sans mesure de trafic réel.
 
-<!-- Compare fvRsProv, fvRsCons et le port de destination du filtre dans le modèle. -->
+### 4.3 — Comment rapprocher l’interface APIC du JSON ?
 
-À compléter.
+Le tableau indique les correspondances attendues à vérifier dans l’interface. Aucune capture d’un APIC connecté n’est disponible à ce stade.
 
-### 4.3 — Comment retrouver le JSON dans l’interface APIC ?
+| Objet du modèle | Élément à retrouver dans le tenant Atlas-E59 |
+|---|---|
+| `fvCtx` | VRF `vrf-prod` |
+| `fvBD` et `fvSubnet` | Bridge domain `bd-boutique` et passerelle `10.159.1.1/24` |
+| `fvAp` et `fvAEPg` | Profil `boutique` contenant les deux EPG `web` et `db` |
+| `vzBrCP` et `vzFilter` | Contrat `web-vers-db` et filtre `postgresql` |
 
-<!-- Relie deux classes de ton JSON aux noms et au chemin observés dans l’interface. -->
+### 4.4 — Quelle différence avec le routeur ?
 
-À compléter.
-
-### 4.4 — Quelle différence avec le niveau 3 ?
-
-<!-- Compare la configuration d’une interface et la description d'une politique appliquée par un contrôleur. -->
-
-À compléter.
+Au niveau 3, la cible est une interface déterminée d’un routeur. Le programme précise son nom et son adresse. Au niveau 4, le modèle décrit une application, ses groupes et leurs relations. L’APIC est chargé d’appliquer cette politique aux équipements de la fabric. La relecture de la politique permet de contrôler sa présence. Un test de bout en bout serait nécessaire pour confirmer le trafic réel.
 
 ## Niveau 5 • Démonstration
 

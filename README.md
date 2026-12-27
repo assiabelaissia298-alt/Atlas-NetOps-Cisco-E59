@@ -31,7 +31,7 @@ En mode DevNet (`PLAN_B=0`), renseigner uniquement dans `.env` les adresses HTTP
 | 1 · Inventaire | `python inventaire.py` | [Contrôle du CSV et des erreurs](captures/N1/controle-local.md) en plan B. |
 | 2 · Supervision | `python sante.py` | Score 75, 57 clients, trois incidents actifs. [Essai au seuil 100](captures/N2/seuil-100.md). |
 | 3 · IOS XE | `python routeur.py lire` | [Trois lectures HTTP 404](captures/N3/) sur DevNet. [Cycle de la Loopback](captures/N3/essai-local.md) testé localement. |
-| 4 · ACI | À réaliser | |
+| 4 · ACI | `python datacenter.py lister` | [Simulation du tenant et de sa recréation](captures/N4/essai-local.md). Session APIC et captures réelles à faire. |
 | 5 · Orchestration | À réaliser | |
 
 ### Rejouer les requêtes Postman en local
@@ -51,6 +51,12 @@ Pour reproduire le scénario sans compte Cisco, lancer `python outils/campus_loc
 Avec `PLAN_B=1`, exécuter `python routeur.py` pour afficher les interfaces, créer la Loopback locale, la relire et afficher son XML. Pour contrôler chaque étape, passer une action à la fois à `python routeur.py` dans l’ordre `lire`, `creer`, `creer`, `verifier`, `netconf`, `lire`, `supprimer`. La seconde création du niveau 3 sert à observer un remplacement.
 
 Les écritures réelles nécessitent une réservation autorisée, des lectures valides, la vérification des serveurs et l’activation explicite de `ECRITURES=E59` dans le fichier privé. La lecture NETCONF exige une clé d’hôte déjà vérifiée. L’interface de gestion est exclue des écritures. Une occupation inattendue du nom ou de l’adresse bloque la modification. En simulation, les changements vont dans `.etat_planb_E59.json`, jamais dans les réponses d’origine.
+
+### Datacenter ACI
+
+En local, `python datacenter.py` liste les tenants, applique le modèle complet et le relit. Les actions disponibles sont `lister`, `deployer`, `verifier` et `supprimer`. Le test de recréation enchaîne suppression, déploiement et vérification avant le nettoyage final. Le script contrôle le nom et la description du tenant, les cinq objets principaux et les relations du modèle.
+
+Le plan B du datacenter sert ici d’entraînement. Aucune panne de l’APIC n’a été observée. Pour valider cette partie en réel, tester d’abord le dossier APIC dans Postman, relever les objets dans l’interface du tenant, puis conserver des captures avant suppression et après recréation. Nettoyer et vérifier l’absence du tenant en fin de séance.
 
 ## Journal des indisponibilités
 
