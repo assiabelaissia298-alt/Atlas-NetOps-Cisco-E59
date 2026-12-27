@@ -4,7 +4,7 @@ J’ai exécuté les six niveaux sur mon ordinateur en plan B. Les captures des 
 
 ## N0 · Campus et authentification
 
-Postman local le 26 décembre. Les deux dernières images montrent le refus sur DevNet le lendemain.
+Postman local le 26 décembre. Les trois dernières images montrent le refus sur DevNet le lendemain.
 
 <details>
 <summary>Demande locale · image(20261226-144201).webp</summary>
@@ -214,5 +214,12 @@ Les objets sont déjà présents au début de la capture de relance. Le premier 
 <summary>Contrôles Git de .env · image(20261227-193606).webp</summary>
 
 ![Contrôles Git de .env](N5/03-git.webp)
+
+</details>
+
+<details>
+<summary>Bonus · pytest en plan B, 10 tests et 3 sous-tests réussis · 27/12/2026</summary>
+
+![Résultat de pytest sous Windows](N5/04-pytest.webp)
 
 </details>

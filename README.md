@@ -7,9 +7,9 @@ Le campus, le routeur de site et le datacenter sont les trois périmètres du pr
 
 J’ai exécuté les six niveaux en plan B sur mon poste. Le cas le plus parlant est celui du commutateur **atlas-acc-02**. L’inventaire le signale comme injoignable et l’incident P1 reprend son adresse. La supervision permet donc de passer d’une liste à une priorité d’intervention.
 
-[27 captures classées](captures/README.md) · [Conformité à l’énoncé](CONFORMITE.md) · [Guide de la vidéo](captures/N5/demonstration.md)
+[28 captures classées](captures/README.md) · [Conformité à l’énoncé](CONFORMITE.md) · [Guide de la vidéo](captures/N5/demonstration.md)
 
-**Périmètre des résultats.** Mes essais réels ont rencontré des erreurs sur Catalyst Center et IOS XE. Sur ACI, l’interface web était accessible, mais Python a refusé le certificat TLS. Les créations, suppressions et relectures présentées ici sont locales. Les dix tests ont réussi sur mon poste avec unittest.
+**Périmètre des résultats.** Mes essais réels ont rencontré des erreurs sur Catalyst Center et IOS XE. Sur ACI, l’interface web était accessible, mais Python a refusé le certificat TLS. Les créations, suppressions et relectures présentées ici sont locales. Les dix tests ont réussi sur mon poste avec unittest et pytest.
 
 ## Vérification rapide sur un poste déjà équipé
 
@@ -85,7 +85,11 @@ Les opérations sur le tenant restent simulées. Le test HTTPS avec Python a éc
 
 Les commandes `python atlas.py inventaire` et `python atlas.py sante` reprennent les niveaux 1 et 2. Pour le cycle des deux objets, exécuter `python atlas.py etat`, puis `python atlas.py deployer` deux fois, contrôler avec `python atlas.py etat`, lancer `python atlas.py nettoyer` et terminer par `python atlas.py etat`. Si une lecture échoue, l’état reste inconnu. Contrôler toute modification partielle avant de poursuivre.
 
-En plan B, `python -m unittest -b -v` lance les dix tests hors ligne. Ils sont également compatibles avec la collecte par pytest. Les résultats consignés ici ont été obtenus avec unittest. La démonstration finale demandée par le cours dure cinq minutes sur les sandboxes réelles. Voir le [déroulé et les preuves à réunir](captures/N5/demonstration.md).
+En plan B, `python -m unittest -b -v` lance les dix tests hors ligne. J’ai aussi exécuté la suite avec pytest 9.2.0 sous Python 3.13.14 le 27 décembre 2026. [Résultat sur mon poste](captures/N5/04-pytest.webp) — 10 tests et 3 sous-tests réussis en 0,89 s. Les sous-tests de gestion des erreurs simulent un refus HTTP 401, un délai dépassé et une sandbox injoignable.
+
+Pour reproduire ce contrôle dans le venv activé, avec `PLAN_B=1` et `ETUDIANT=E59`, exécuter `python -m pip install pytest` puis `python -m pytest -v` depuis la racine du projet.
+
+La démonstration finale demandée par le cours dure cinq minutes sur les sandboxes réelles. Voir le [déroulé et les preuves à réunir](captures/N5/demonstration.md).
 
 ## Journal des indisponibilités
 
