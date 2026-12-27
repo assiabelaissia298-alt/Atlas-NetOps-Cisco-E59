@@ -1,6 +1,6 @@
 # Atlas E59 · Mes captures
 
-Le dépôt contient **33 images** réparties entre les six niveaux. Les fichiers de données et rapports sous N1 et N2 sont des copies de preuve issues du plan B, pas des captures d’équipements réels.
+Le dossier contient **33 pièces visuelles** réparties entre les six niveaux. Les fichiers de données et rapports sous N1 et N2 sont des copies de preuve issues du plan B, pas des captures d’équipements réels. La preuve finale de 16 tests est conservée sous forme de [transcription expurgée](N5/06-pytest-final.md). La capture source affichait un chemin Windows personnel ; elle a été retirée plutôt que masquée par un calque réversible.
 
 J’ai exécuté les six niveaux sur mon ordinateur en plan B. Les captures des 26 et 27 décembre 2026 distinguent les échanges avec Cisco des réponses d’entraînement. Les recadrages et les masques protègent les données d’accès et les chemins personnels. Les fichiers Markdown d’essai dans les sous-dossiers proviennent d’une vérification hors ligne séparée.
 
@@ -201,9 +201,9 @@ Les quatre premières preuves concernent les essais réels. Les suivantes prése
 
 </details>
 
-Le [journal du 27 décembre](../README.md#journal-des-indisponibilités) reproduit l’erreur TLS transmise sous forme de texte lors du contrôle Python.
+Le [journal du 27 décembre](../README.md#journal-des-indisponibilités) reproduit l’erreur TLS transmise sous forme de texte lors du contrôle Python. La réservation ACI est active et l’interface web APIC est consultable. Cela atteste l’accès au portail, pas une création du tenant par API.
 
-Dans la simulation locale, le tenant E59 est ajouté aux six exemples, puis supprimé et recréé. Le terminal affiche « POST simulé ». Les vues du tenant après création et recréation restent à obtenir.
+Dans le plan B local, le tenant E59 est ajouté aux six exemples, puis supprimé et recréé. Le terminal affiche explicitement « POST simulé ». La recherche APIC initiale ne trouve pas Atlas-E59 ; aucune capture APIC post-déploiement ne figure dans ce dépôt. Les vues du tenant après création et recréation ne sont donc pas revendiquées comme preuves réelles.
 
 <details>
 <summary>Liste, déploiement et contrôle du tenant · Screenshot 2026-12-27 184947.webp</summary>
@@ -261,6 +261,6 @@ La capture du cycle complet réunit deux contrôles hors ligne. Le premier montr
 <details>
 <summary>Suite finale · 16 tests réussis · 27/12/2026</summary>
 
-![Résultat final des tests](N5/06-pytest-final.png)
+[Consulter la transcription expurgée des 16 tests](N5/06-pytest-final.md).
 
 </details>

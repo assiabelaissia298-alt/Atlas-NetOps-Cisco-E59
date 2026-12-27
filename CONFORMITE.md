@@ -41,7 +41,7 @@ Initialisation `aee8e38` puis N0 `39eef42`, N1 `d878098`, N2 `e896b45`, N3 `80e1
 
 Le module commun et les onze fichiers du plan B correspondent au kit. Les données d’authentification fictives du kit sont des exemples pédagogiques. Les captures retenues ne montrent aucune valeur de jeton. Le contrôle de l’historique porte sur les révisions accessibles. Il ne couvre pas les fichiers privés restés sur le poste.
 
-[Les dix tests initiaux](captures/N5/02-tests.webp) sont documentés sous unittest. Une exécution antérieure avec [pytest](captures/N5/04-pytest.webp), le 27/12/2026, montre 10 tests réussis en 0,89 s, avec trois sous-tests de gestion des erreurs. La suite finale étendue à 16 tests est documentée par [la capture dédiée](captures/N5/06-pytest-final.png). Ansible et Webex sont facultatifs et ne sont pas revendiqués.
+[Les dix tests initiaux](captures/N5/02-tests.webp) sont documentés sous unittest. Une exécution antérieure avec [pytest](captures/N5/04-pytest.webp), le 27/12/2026, montre 10 tests réussis en 0,89 s, avec trois sous-tests de gestion des erreurs. La suite finale étendue à 16 tests est documentée par [la transcription expurgée](captures/N5/06-pytest-final.md). Ansible et Webex sont facultatifs et ne sont pas revendiqués.
 
 ### Six contrôles complémentaires hors ligne
 

@@ -7,7 +7,7 @@ Le campus, le routeur de site et le datacenter sont les trois périmètres du pr
 
 J’ai exécuté les six niveaux en plan B sur mon poste. Le cas le plus parlant est celui du commutateur **atlas-acc-02**. L’inventaire le signale comme injoignable et l’incident P1 reprend son adresse. La supervision permet donc de passer d’une liste à une priorité d’intervention.
 
-[33 captures classées](captures/README.md) · [Conformité à l’énoncé](CONFORMITE.md) · [Guide de la vidéo](captures/N5/demonstration.md)
+[33 pièces de preuve classées](captures/README.md) · [Conformité à l’énoncé](CONFORMITE.md) · [Sécurité et portée des preuves](SECURITE_ET_PREUVES.md) · [Guide de la vidéo](captures/N5/demonstration.md)
 
 **Périmètre des résultats.** Mes essais réels ont rencontré des erreurs sur Catalyst Center et IOS XE. Sur ACI, l’interface web était accessible, mais Python et Postman ont refusé le certificat TLS. Les créations, suppressions et relectures présentées ici sont locales. La suite complète de 16 tests automatisés réussit en local. Une capture antérieure documente séparément l’exécution initiale de 10 tests pytest et 3 sous-tests ; elle ne doit pas être confondue avec la suite complète.
 
@@ -83,13 +83,13 @@ Les écritures réelles nécessitent une réservation autorisée, des lectures v
 
 En local, `python datacenter.py` liste les tenants, applique le modèle complet et le relit. Les actions disponibles sont `lister`, `deployer`, `verifier` et `supprimer`. Le test de recréation enchaîne suppression, déploiement et vérification avant le nettoyage final. Le script contrôle le nom et la description du tenant, les cinq objets principaux et les relations du modèle.
 
-Les opérations sur le tenant restent simulées. Le test HTTPS avec Python a échoué avant toute authentification. Pour valider cette partie en réel, tester d’abord le dossier APIC dans Postman, relever les objets dans l’interface du tenant, puis conserver des captures avant suppression et après recréation. Nettoyer et vérifier l’absence du tenant en fin de séance.
+La réservation ACI est active et le portail APIC est consultable dans le navigateur. La recherche initiale ne trouve pas Atlas-E59. Le test API Python/Postman est bloqué par la validation du certificat autosigné avant authentification. Les commandes `datacenter.py` affichent explicitement `[SIMULATION LOCALE]` et `POST simulé` : les cinq objets, la relance et le nettoyage sont donc validés en plan B, pas comme écritures APIC réelles. Le dépôt ne contient pas de capture APIC post-déploiement ; aucune création réelle du tenant n’est revendiquée.
 
 ### Outil unique et tests
 
 Les commandes `python atlas.py inventaire` et `python atlas.py sante` reprennent les niveaux 1 et 2. Pour le cycle des deux objets, exécuter `python atlas.py etat`, puis `python atlas.py deployer` deux fois, contrôler avec `python atlas.py etat`, lancer `python atlas.py nettoyer` et terminer par `python atlas.py etat`. Si une lecture échoue, l’état reste inconnu. Contrôler toute modification partielle avant de poursuivre.
 
-En plan B, `python -m unittest -b -v` lance la suite complète de 16 tests hors ligne. La capture [06-pytest-final.png](captures/N5/06-pytest-final.png) documente cette vérification finale. Une exécution antérieure, conservée dans [04-pytest.webp](captures/N5/04-pytest.webp), montre 10 tests et 3 sous-tests réussis en 0,89 s avec pytest 9.2.0 sous Python 3.13.14. Les scénarios d’erreur sont simulés : ils ne valident pas une connexion à un équipement Cisco.
+En plan B, `python -m unittest -b -v` lance la suite complète de 16 tests hors ligne. La capture [transcription expurgée des 16 tests](captures/N5/06-pytest-final.md) documente cette vérification finale. Une exécution antérieure, conservée dans [04-pytest.webp](captures/N5/04-pytest.webp), montre 10 tests et 3 sous-tests réussis en 0,89 s avec pytest 9.2.0 sous Python 3.13.14. Les scénarios d’erreur sont simulés : ils ne valident pas une connexion à un équipement Cisco.
 
 Pour lancer la suite complète dans le venv activé, avec `PLAN_B=1` et `ETUDIANT=E59`, exécuter `python -m pip install pytest` puis `python -m pytest -v` depuis la racine du projet.
 
