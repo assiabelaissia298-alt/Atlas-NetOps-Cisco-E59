@@ -44,6 +44,27 @@ class TestInventaire(unittest.TestCase):
                 self.assertTrue(envoyer.call_args.kwargs["verify"])
                 self.assertEqual(envoyer.call_args.kwargs["timeout"], appui.DELAI)
 
+    def test_refus_sans_ecraser_le_csv(self):
+        # Une réponse simulée remplace le transport, sans lire de compte Cisco.
+        refus = requests.Response()
+        refus.status_code = 401
+        with tempfile.TemporaryDirectory() as tmp, \
+                patch.object(inv, "DOSSIER", Path(tmp)), \
+                patch.object(inv, "PLAN_B", False), patch.object(appui, "PLAN_B", False), \
+                patch.object(appui, "VERIFIER_TLS", True), \
+                patch.object(inv, "param", return_value="valeur-fictive"), \
+                patch.object(inv, "url", return_value="https://test.invalid"), \
+                patch("requests.request", return_value=refus) as envoyer, \
+                redirect_stdout(io.StringIO()) as sortie:
+            csv_avant = Path(tmp) / "inventaire.csv"
+            csv_avant.write_bytes(b"export precedent")
+            with self.assertRaisesRegex(SystemExit, "HTTP 401.*identifiants refusés") as erreur:
+                appui.lancer(inv.main)
+            envoyer.assert_called_once()
+            self.assertEqual(envoyer.call_args.args[0], "POST")
+            self.assertNotIn("valeur-fictive", sortie.getvalue() + str(erreur.exception))
+            self.assertEqual(csv_avant.read_bytes(), b"export precedent")
+
 
 if __name__ == "__main__":
     unittest.main()

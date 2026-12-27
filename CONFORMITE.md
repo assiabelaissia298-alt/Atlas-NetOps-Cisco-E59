@@ -42,3 +42,16 @@ Initialisation `aee8e38` puis N0 `39eef42`, N1 `d878098`, N2 `e896b45`, N3 `80e1
 Le module commun et les onze fichiers du plan B correspondent au kit. Les données d’authentification fictives du kit sont des exemples pédagogiques. Les captures retenues ne montrent aucune valeur de jeton. Le contrôle de l’historique porte sur les révisions accessibles. Il ne couvre pas les fichiers privés restés sur le poste.
 
 [Les dix tests](captures/N5/02-tests.webp) sont documentés sous unittest. J’ai exécuté la même suite en plan B avec [pytest](captures/N5/04-pytest.webp) le 27/12/2026. Les 10 tests ont réussi en 0,89 s, y compris les trois sous-tests de gestion des erreurs. Ansible et Webex sont facultatifs et ne sont pas revendiqués.
+
+### Six contrôles complémentaires hors ligne
+
+La suite complète a réussi dans une copie de travail isolée avec `python outils/verifier_local.py` (16 tests unittest). Les captures personnelles du 27 décembre documentent la première suite de 10 tests. Aucun de ces contrôles ne valide une connexion à Cisco.
+
+| Niveau | Cas testé | Résultat vérifié |
+|---|---|---|
+| [N1](test_inventaire.py) | Refus 401 simulé au démarrage | Un seul POST, message explicite, aucune valeur confidentielle affichée et dernier CSV préservé. |
+| [N2](test_atlas.py) | Deux mesures reçues dans le désordre | Le score le plus récent, 80, ne déclenche aucune alerte au seuil 80 et en déclenche une au seuil 81. |
+| N3 | Tentative simulée de cibler l’interface de gestion | Le code refuse PUT et DELETE avant tout envoi. |
+| N4 | Création avec un transport simulé | Un seul POST de configuration, suivi d’une vérification. Web consomme le contrat fourni par db. |
+| N5 | La Loopback existe déjà | Le déploiement complète le tenant sans recréer la Loopback. |
+| N5 | La suppression côté routeur échoue | Le tenant est nettoyé, l’erreur partielle est signalée et une relance termine le nettoyage. |

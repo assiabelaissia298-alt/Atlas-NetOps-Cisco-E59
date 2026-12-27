@@ -9,7 +9,7 @@ J’ai exécuté les six niveaux en plan B sur mon poste. Le cas le plus parlant
 
 [32 captures classées](captures/README.md) · [Conformité à l’énoncé](CONFORMITE.md) · [Guide de la vidéo](captures/N5/demonstration.md)
 
-**Périmètre des résultats.** Mes essais réels ont rencontré des erreurs sur Catalyst Center et IOS XE. Sur ACI, l’interface web était accessible, mais Python et Postman ont refusé le certificat TLS. Les créations, suppressions et relectures présentées ici sont locales. Les dix tests ont réussi sur mon poste avec unittest et pytest.
+**Périmètre des résultats.** Mes essais réels ont rencontré des erreurs sur Catalyst Center et IOS XE. Sur ACI, l’interface web était accessible, mais Python et Postman ont refusé le certificat TLS. Les créations, suppressions et relectures présentées ici sont locales. Les dix tests initiaux ont réussi sur mon poste avec unittest et pytest.
 
 ## Vérification rapide sur un poste déjà équipé
 
@@ -19,7 +19,7 @@ Sous PowerShell, depuis le dossier du projet, lancer la commande suivante.
 .\venv\Scripts\python.exe .\outils\verifier_local.py
 ```
 
-Cette commande impose le plan B dans une copie temporaire, sans copier le fichier `.env`. Elle exécute les dix tests, produit l’inventaire et les deux rapports, puis rejoue le déploiement et le nettoyage. Le dossier local `resultats_locaux/` contient les trois sorties de la dernière exécution. Il est exclu de Git. La commande ne touche ni à la sandbox ni à l’état de travail du simulateur.
+Cette commande impose le plan B dans une copie temporaire, sans copier le fichier `.env`. Elle exécute les 16 tests, produit l’inventaire et les deux rapports, puis rejoue le déploiement et le nettoyage. Le dossier local `resultats_locaux/` contient les trois sorties de la dernière exécution. Il est exclu de Git. La commande ne touche ni à la sandbox ni à l’état de travail du simulateur.
 
 ### Vérifier le refus HTTP et l’idempotence sur un seul écran
 
@@ -89,9 +89,9 @@ Les opérations sur le tenant restent simulées. Le test HTTPS avec Python a éc
 
 Les commandes `python atlas.py inventaire` et `python atlas.py sante` reprennent les niveaux 1 et 2. Pour le cycle des deux objets, exécuter `python atlas.py etat`, puis `python atlas.py deployer` deux fois, contrôler avec `python atlas.py etat`, lancer `python atlas.py nettoyer` et terminer par `python atlas.py etat`. Si une lecture échoue, l’état reste inconnu. Contrôler toute modification partielle avant de poursuivre.
 
-En plan B, `python -m unittest -b -v` lance les dix tests hors ligne. J’ai aussi exécuté la suite avec pytest 9.2.0 sous Python 3.13.14 le 27 décembre 2026. [Résultat sur mon poste](captures/N5/04-pytest.webp) — 10 tests et 3 sous-tests réussis en 0,89 s. Les sous-tests de gestion des erreurs simulent un refus HTTP 401, un délai dépassé et une sandbox injoignable.
+En plan B, `python -m unittest -b -v` lance les 16 tests hors ligne. J’ai exécuté la suite initiale de 10 tests avec pytest 9.2.0 sous Python 3.13.14 le 27 décembre 2026. [Résultat sur mon poste](captures/N5/04-pytest.webp) — 10 tests et 3 sous-tests réussis en 0,89 s. Les sous-tests de gestion des erreurs simulent un refus HTTP 401, un délai dépassé et une sandbox injoignable.
 
-Pour reproduire ce contrôle dans le venv activé, avec `PLAN_B=1` et `ETUDIANT=E59`, exécuter `python -m pip install pytest` puis `python -m pytest -v` depuis la racine du projet.
+Pour lancer la suite complète dans le venv activé, avec `PLAN_B=1` et `ETUDIANT=E59`, exécuter `python -m pip install pytest` puis `python -m pytest -v` depuis la racine du projet.
 
 La démonstration finale demandée par le cours dure cinq minutes sur les sandboxes réelles. Voir le [déroulé et les preuves à réunir](captures/N5/demonstration.md).
 
@@ -134,4 +134,4 @@ Seuls `Loopback159` (`10.100.59.1/32`) et le tenant `Atlas-E59` sont prévus. Ap
 
 ## Sources et méthode
 
-J’ai travaillé à partir de l’énoncé *Projet NetOps Cisco – Atlas Distribution*, du kit étudiant et des réponses enregistrées fournies par le formateur. J’ai utilisé ChatGPT et Codex pour développer les modules Python, préparer les tests, structurer les réponses et classer les preuves. J’ai exécuté les six niveaux en plan B et les dix tests sur mon ordinateur. Les transcriptions techniques issues d’une copie de travail sont identifiées séparément de mes captures.
+J’ai exécuté les six niveaux en plan B sur mon ordinateur avec les données du kit étudiant. J’ai conservé mes captures et distingué les résultats locaux de mes essais sur Cisco. ChatGPT et Codex m’ont aidée à développer les scripts, à préparer les tests et à structurer les réponses et les preuves.
