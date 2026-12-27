@@ -7,9 +7,9 @@ Le campus, le routeur de site et le datacenter sont les trois périmètres du pr
 
 J’ai exécuté les six niveaux en plan B sur mon poste. Le cas le plus parlant est celui du commutateur **atlas-acc-02**. L’inventaire le signale comme injoignable et l’incident P1 reprend son adresse. La supervision permet donc de passer d’une liste à une priorité d’intervention.
 
-[28 captures classées](captures/README.md) · [Conformité à l’énoncé](CONFORMITE.md) · [Guide de la vidéo](captures/N5/demonstration.md)
+[29 captures classées](captures/README.md) · [Conformité à l’énoncé](CONFORMITE.md) · [Guide de la vidéo](captures/N5/demonstration.md)
 
-**Périmètre des résultats.** Mes essais réels ont rencontré des erreurs sur Catalyst Center et IOS XE. Sur ACI, l’interface web était accessible, mais Python a refusé le certificat TLS. Les créations, suppressions et relectures présentées ici sont locales. Les dix tests ont réussi sur mon poste avec unittest et pytest.
+**Périmètre des résultats.** Mes essais réels ont rencontré des erreurs sur Catalyst Center et IOS XE. Sur ACI, l’interface web était accessible, mais Python et Postman ont refusé le certificat TLS. Les créations, suppressions et relectures présentées ici sont locales. Les dix tests ont réussi sur mon poste avec unittest et pytest.
 
 ## Vérification rapide sur un poste déjà équipé
 
@@ -111,6 +111,8 @@ ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verif
 ```
 
 La négociation TLS a échoué avant toute réponse HTTP. Cette vérification concernait la racine du site. Elle ne teste pas le mot de passe, les droits d’écriture ou la disponibilité de l’API après authentification. J’ai conservé la vérification TLS et distingué les opérations locales des observations dans le navigateur.
+
+**27/12/2026 · ACI Simulator, connexion via Postman.** La [requête POST vers `/api/aaaLogin.json`](captures/N4/00d-postman-tls.webp) s’est arrêtée avec le message `SSL Error: Self signed certificate`, vérification SSL activée. Aucun statut HTTP reçu. Je n’ai donc pas pu valider la connexion par API depuis ce poste. Le déploiement et la recréation sont illustrés par le plan B. La consultation du tableau de bord reste une observation réelle distincte.
 
 Ces observations ne suffisent pas à identifier la cause du refus ni à conclure à une panne générale. Le bandeau qui cite Secure Firewall Management Center concerne un autre service.
 

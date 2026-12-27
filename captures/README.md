@@ -174,6 +174,13 @@ Les quatre premières preuves concernent les essais réels. Les suivantes prése
 
 </details>
 
+<details>
+<summary>27/12/2026 · Postman, refus TLS avant authentification</summary>
+
+![POST aaaLogin interrompu, vérification SSL activée](N4/00d-postman-tls.webp)
+
+</details>
+
 Le [journal du 27 décembre](../README.md#journal-des-indisponibilités) reproduit l’erreur TLS transmise sous forme de texte lors du contrôle Python.
 
 Dans la simulation locale, le tenant E59 est ajouté aux six exemples, puis supprimé et recréé. Le terminal affiche « POST simulé ». Les vues du tenant après création et recréation restent à obtenir.

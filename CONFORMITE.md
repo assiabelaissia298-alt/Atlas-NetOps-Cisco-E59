@@ -32,7 +32,7 @@ Chaque numéro renvoie à la même rubrique dans [REPONSES.md](REPONSES.md).
 
 - **Catalyst Center** — Réservation active, échec dans I/O et 401 pendant la demande de jeton. L’accès était bloqué lors des essais. La cause reste indéterminée.
 - **IOS XE** — Trois lectures RESTCONF ont reçu 404. Le test TCP 830 a échoué. L’énoncé permet explicitement le plan B pour NETCONF dans ce cas. Le port 22 accessible ne démontre pas une session SSH authentifiée.
-- **ACI** — Le tableau de bord web et la recherche initiale sont documentés. Le 27/12/2026, le contrôle HTTPS de Python a échoué sur un certificat autosigné. Voir le [journal](README.md#journal-des-indisponibilités). Cet obstacle côté client ne démontre pas une panne générale de l’APIC. La création et la recréation restent à vérifier sur le service réel.
+- **ACI** — Le tableau de bord web et la recherche initiale sont documentés. Le 27/12/2026, Python puis [Postman sur la requête de connexion](captures/N4/00d-postman-tls.webp) ont refusé le certificat autosigné. Voir le [journal](README.md#journal-des-indisponibilités). Cet obstacle côté client ne démontre pas une panne générale de l’APIC. La création et la recréation restent à vérifier sur le service réel.
 - **Démonstration** — La page 10 demande la sandbox réelle. Si elle reste inaccessible, demander au formateur si une démonstration mixte ou locale documentée convient avant d’enregistrer.
 
 ## Historique et bonus
