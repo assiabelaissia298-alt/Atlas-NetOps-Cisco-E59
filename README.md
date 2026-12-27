@@ -7,7 +7,7 @@ Le campus, le routeur de site et le datacenter sont les trois périmètres du pr
 
 J’ai exécuté les six niveaux en plan B sur mon poste. Le cas le plus parlant est celui du commutateur **atlas-acc-02**. L’inventaire le signale comme injoignable et l’incident P1 reprend son adresse. La supervision permet donc de passer d’une liste à une priorité d’intervention.
 
-[25 captures classées](captures/README.md) · [Conformité à l’énoncé](CONFORMITE.md) · [Guide de la vidéo](captures/N5/demonstration.md)
+[26 captures classées](captures/README.md) · [Conformité à l’énoncé](CONFORMITE.md) · [Guide de la vidéo](captures/N5/demonstration.md)
 
 **Périmètre des résultats.** Mes essais réels ont rencontré des erreurs sur Catalyst Center et IOS XE. Je n’ai pas établi de panne APIC. Les créations, suppressions et relectures présentées ici sont locales. Les dix tests ont réussi sur mon poste avec unittest.
 
@@ -47,7 +47,7 @@ En mode DevNet (`PLAN_B=0`), renseigner uniquement dans `.env` les adresses HTTP
 | 1 · Inventaire | `python inventaire.py` | [Contrôle du CSV et des erreurs](captures/N1/controle-local.md) en plan B. |
 | 2 · Supervision | `python sante.py` | Score 75, 57 clients, trois incidents actifs. [Essai au seuil 100](captures/N2/seuil-100.md). |
 | 3 · IOS XE | `python routeur.py lire` | [Trois lectures HTTP 404](captures/N3/) sur DevNet. [Cycle de la Loopback](captures/N3/essai-local.md) testé localement. |
-| 4 · ACI | `python datacenter.py lister` | [Simulation du tenant et de sa recréation](captures/N4/essai-local.md). Session APIC et captures réelles à faire. |
+| 4 · ACI | `python datacenter.py lister` | [Simulation du tenant et de sa recréation](captures/N4/essai-local.md). [Tableau de bord APIC](captures/N4/00b-tableau-apic.webp) ouvert. Vues du tenant à obtenir. |
 | 5 · Orchestration | `python atlas.py -h` | [Deux déploiements et nettoyage simulés](captures/N5/essai-local.md) · [Vidéo à préparer](captures/N5/demonstration.md). |
 
 - N0 · [Réservation](captures/N0/07-reservation.webp) · [POST 401](captures/N0/08-refus.webp) · [Inventaire local](captures/N0/03-inventaire.webp) · [401 volontaire](captures/N0/04-sans-jeton.webp)
@@ -98,7 +98,7 @@ Les heures correspondent à l’horloge du poste de travail au Maroc. Les essais
 | 27/12/2026 · 17 h 35 à 17 h 40 | Catalyst 8000v Always On, GET du nom, des interfaces puis de `/restconf` sur HTTPS 443 | `404 Not Found`, corps HTML pour les trois lectures. | Aucune configuration reçue. Utiliser les fichiers RESTCONF fournis. |
 | 27/12/2026 · 17 h 43 à 17 h 45 | Tests TCP et ouverture SSH | Port 830, `TcpTestSucceeded : False`. Port 22, `TcpTestSucceeded : True`. SSH présente la clé d’hôte. | NETCONF inaccessible depuis ce poste pendant le test. L’invite SSH ne démontre pas une connexion authentifiée. |
 
-Le 27/12/2026, la [réservation ACI Simulator Always On](captures/N4/00-reservation.webp) apparaît active avec le statut `OK` dans I/O. Cette étape confirme le lancement du laboratoire. La connexion personnelle à l’APIC et la création du tenant restent à vérifier.
+Le 27/12/2026, la [réservation ACI Simulator Always On](captures/N4/00-reservation.webp) apparaît active avec le statut `OK` dans I/O. Cette étape confirme le lancement du laboratoire. J’ai ensuite ouvert System → Dashboard. Edge affichait « Not secure ». La validité du certificat reste à vérifier avant toute nouvelle authentification. La consultation du tableau de bord ne confirme ni l’accès API ni la création du tenant.
 
 Ces observations ne suffisent pas à identifier la cause du refus ni à conclure à une panne générale. Le bandeau qui cite Secure Firewall Management Center concerne un autre service.
 

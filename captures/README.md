@@ -160,7 +160,14 @@ Les quatre premières preuves concernent les essais réels. Les suivantes prése
 
 </details>
 
-Dans la simulation locale, le tenant E59 est ajouté aux six exemples, puis supprimé et recréé. Le terminal affiche « POST simulé ». Aucune vue de l’interface web APIC n’est disponible.
+<details>
+<summary>27/12/2026 · Session web APIC, System → Dashboard</summary>
+
+![Tableau de bord APIC](N4/00b-tableau-apic.webp)
+
+</details>
+
+Dans la simulation locale, le tenant E59 est ajouté aux six exemples, puis supprimé et recréé. Le terminal affiche « POST simulé ». Les vues du tenant après création et recréation restent à obtenir.
 
 <details>
 <summary>Liste, déploiement et contrôle du tenant · Screenshot 2026-12-27 184947.webp</summary>

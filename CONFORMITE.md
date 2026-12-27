@@ -6,7 +6,7 @@ L’énoncé de douze pages fixe le rendu individuel au **30 décembre 2026**. L
 
 | Niveau et pages | Critères vérifiés | Preuves et limites |
 |---|---|---|
-| 0 · p. 3 · 2 pts | Environnement, variables privées, Postman, POST du jeton, GET de la liste, refus volontaire, filtre par nom et analyse de l’échange | [Captures](captures/N0/). Les quatre échanges aboutissent localement avec un jeton fictif. La demande réelle de jeton échoue. Accès APIC à confirmer. |
+| 0 · p. 3 · 2 pts | Environnement, variables privées, Postman, POST du jeton, GET de la liste, refus volontaire, filtre par nom et analyse de l’échange | [Captures](captures/N0/). Les quatre échanges aboutissent localement avec un jeton fictif. La demande réelle de jeton échoue. Tableau de bord APIC ouvert. Accès API à confirmer. |
 | 1 · p. 3–5 · 3 pts | [inventaire.py](inventaire.py) expose jeton, lire et equipements. Cinq colonnes, export CSV séparé par des points-virgules et gestion des erreurs | [Terminal et Excel](captures/N1/). Le 401 est testé automatiquement. Il manque les deux captures personnelles demandées sur la sandbox, inventaire puis faux mot de passe. Le refus Postman ne les remplace pas. |
 | 2 · p. 5–6 · 3 pts | [sante.py](sante.py) réutilise l’inventaire, lit les trois ressources, gère −1, trie les incidents actifs et applique les trois critères d’alerte | [Deux rapports](captures/N2/) aux seuils 80 et 100. Score 75, 57 clients, un équipement injoignable et deux incidents urgents. |
 | 3 · p. 6–7 · 4 pts | [routeur.py](routeur.py) calcule le nom et l’IP. Lecture, PUT limité à E59, vérification, get-config filtré, suppression répétable. Les quatre premières actions sont enchaînées par défaut. | [Avant, après et suppression](captures/N3/). Les codes 201 et 204 et l’adaptation XML sont simulés. Aucune sortie CLI réelle. L’interface de gestion reste hors du périmètre d’écriture. |
@@ -26,7 +26,7 @@ Chaque numéro renvoie à la même rubrique dans [REPONSES.md](REPONSES.md).
 | 1.1 à 1.4 | Délai, raise_for_status, .env, certificat TLS | Quatre réponses techniques. |
 | 2.1 à 2.3 | Structures JSON, nombre d’appels et optimisation, comparaison SNMP | Trois réponses. Cinq appels théoriques en ligne, zéro en plan B. |
 | 3.1 à 3.4 | Deux PUT, PUT/PATCH/POST, YANG et CLI | 3.1 et 3.3 illustrées hors ligne. Pour 3.4, seule l’invite SSH est attestée. |
-| 4.1 à 4.4 | Relance, contrat, interface APIC et intention | 4.1 repose sur la simulation. 4.3 donne les correspondances attendues, sans observation de l’interface. |
+| 4.1 à 4.4 | Relance, contrat, interface APIC et intention | 4.1 repose sur la simulation. 4.3 donne les correspondances attendues, sans vue du tenant. |
 
 ## Justification du plan B
 

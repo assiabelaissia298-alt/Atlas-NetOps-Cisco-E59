@@ -163,7 +163,7 @@ L’EPG **web** consomme le contrat `web-vers-db` via `fvRsCons`. L’EPG **db**
 
 ### 4.3 — Comment rapprocher l’interface APIC du JSON ?
 
-Le tableau indique les correspondances attendues à vérifier dans l’interface. Aucune capture d’un APIC connecté n’est disponible à ce stade.
+Le tableau indique les correspondances attendues à vérifier dans l’interface. J’ai ouvert le [tableau de bord APIC](captures/N4/00b-tableau-apic.webp). Il montre l’état général du système. Il reste à observer l’arbre d’Atlas-E59 dans Tenants.
 
 | Objet du modèle | Élément à retrouver dans le tenant Atlas-E59 |
 |---|---|
