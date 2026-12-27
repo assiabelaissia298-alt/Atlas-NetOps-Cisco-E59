@@ -7,7 +7,7 @@ Le campus, le routeur de site et le datacenter sont les trois périmètres du pr
 
 J’ai exécuté les six niveaux en plan B sur mon poste. Le cas le plus parlant est celui du commutateur **atlas-acc-02**. L’inventaire le signale comme injoignable et l’incident P1 reprend son adresse. La supervision permet donc de passer d’une liste à une priorité d’intervention.
 
-[33 captures classées](captures/README.md) · [Conformité à l’énoncé](CONFORMITE.md) · [Guide de la vidéo](captures/N5/demonstration.md)
+[33 captures classées](captures/README.md) · [Conformité à l’énoncé](CONFORMITE.md) · [Sécurité et portée des preuves](SECURITE_ET_PREUVES.md) · [Guide de la vidéo](captures/N5/demonstration.md)
 
 **Périmètre des résultats.** Mes essais réels ont rencontré des erreurs sur Catalyst Center et IOS XE. Sur ACI, l’interface web était accessible, mais Python et Postman ont refusé le certificat TLS. Les créations, suppressions et relectures présentées ici sont locales. La suite complète de 16 tests automatisés réussit en local. Une capture antérieure documente séparément l’exécution initiale de 10 tests pytest et 3 sous-tests ; elle ne doit pas être confondue avec la suite complète.
 
