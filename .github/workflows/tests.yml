@@ -1,6 +1,7 @@
 name: Tests locaux Atlas E59
 
 on:
+  workflow_dispatch:
   push:
     branches: [main, "finalisation/**"]
   pull_request:
@@ -25,10 +26,10 @@ jobs:
       - name: Installer Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.13"
+          python-version: "3.12"
       - name: Installer les dépendances
         run: python -m pip install -r requirements.txt
       - name: Vérifier l'aide de l'outil
         run: python atlas.py --help
       - name: Exécuter les tests hors ligne
-        run: python -m unittest -b -v test_inventaire test_atlas
+        run: python -m unittest discover -b -v
