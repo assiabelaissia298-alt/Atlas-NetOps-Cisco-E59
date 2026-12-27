@@ -163,7 +163,7 @@ L’EPG **web** consomme le contrat `web-vers-db` via `fvRsCons`. L’EPG **db**
 
 ### 4.3 — Comment rapprocher l’interface APIC du JSON ?
 
-Le tableau indique les correspondances attendues à vérifier dans l’interface. J’ai ouvert le [tableau de bord APIC](captures/N4/00b-tableau-apic.webp). Il montre l’état général du système. Il reste à observer l’arbre d’Atlas-E59 dans Tenants.
+Le tableau indique les correspondances attendues à vérifier dans l’interface. J’ai ouvert le [tableau de bord APIC](captures/N4/00b-tableau-apic.webp). Il montre l’état général du système. Le 27 décembre, avant le déploiement, la [recherche d’Atlas-E59](captures/N4/00c-recherche-initiale.webp) dans Tenants a affiché « No matching objects found ». Il reste à observer l’arbre du tenant après création et recréation.
 
 | Objet du modèle | Élément à retrouver dans le tenant Atlas-E59 |
 |---|---|

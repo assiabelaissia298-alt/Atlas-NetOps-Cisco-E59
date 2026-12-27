@@ -167,6 +167,13 @@ Les quatre premières preuves concernent les essais réels. Les suivantes prése
 
 </details>
 
+<details>
+<summary>27/12/2026 · État initial dans Tenants, aucun résultat pour Atlas-E59</summary>
+
+![Recherche avant déploiement](N4/00c-recherche-initiale.webp)
+
+</details>
+
 Dans la simulation locale, le tenant E59 est ajouté aux six exemples, puis supprimé et recréé. Le terminal affiche « POST simulé ». Les vues du tenant après création et recréation restent à obtenir.
 
 <details>
