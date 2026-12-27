@@ -29,7 +29,7 @@ En mode DevNet (`PLAN_B=0`), renseigner uniquement dans `.env` les adresses HTTP
 |---|---|---|
 | 0 · Postman | Envoyer les requêtes 1, 2, 7 puis 3 | [Six captures locales](captures/N0/) du 26 décembre. Cinq équipements, dont un injoignable. |
 | 1 · Inventaire | `python inventaire.py` | [Contrôle du CSV et des erreurs](captures/N1/controle-local.md) en plan B. |
-| 2 · Supervision | À réaliser | |
+| 2 · Supervision | `python sante.py` | Score 75, 57 clients, trois incidents actifs. [Essai au seuil 100](captures/N2/seuil-100.md). |
 | 3 · IOS XE | Essais de lecture | Trois réponses HTTP 404. Voir le journal. |
 | 4 · ACI | À réaliser | |
 | 5 · Orchestration | À réaliser | |
@@ -41,6 +41,10 @@ Pour reproduire le scénario sans compte Cisco, lancer `python outils/campus_loc
 ### Inventaire du campus
 
 `python inventaire.py` affiche les cinq colonnes demandées et écrit `inventaire.csv` dans le dossier du projet. Le fichier est régénérable et exclu de Git. Un échec d’authentification arrête la lecture avant l’export. Un CSV existant peut alors dater d’une exécution précédente.
+
+### Supervision
+
+`python sante.py` crée `rapport_sante.md` au seuil de 80. Pour reproduire le deuxième essai, exécuter `python sante.py --seuil 100` et ouvrir `rapport_sante_100.md`. La date de génération figure en haut du rapport. En plan B, les mesures elles-mêmes proviennent du jeu de données enregistré. Les sorties de travail sont ignorées par Git. Le dossier des preuves conserve une transcription du deuxième essai.
 
 ## Journal des indisponibilités
 

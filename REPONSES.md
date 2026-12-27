@@ -93,23 +93,29 @@ Le script écrit une ligne par équipement en conservant l’ordre de la répons
 
 ## Niveau 2 • Supervision
 
-### 2.1 — Quelles différences entre les trois JSON ?
+### 2.1 — Les trois réponses ont-elles la même structure ?
 
-<!-- Écris le chemin des valeurs. Explique lequel t’a posé le plus de difficultés. -->
+La clé `response` est commune, mais le contenu de chaque élément change.
 
-À compléter.
+| Ressource | Chemin dans la réponse | Observation dans le plan B |
+|---|---|---|
+| [Réseau](planb/dnac_network_health.json) | `response[i].healthScore` et les compteurs `goodCount`, `fairCount`, `badCount` | 75/100. Trois équipements en bonne santé, un moyen et un mauvais. |
+| [Clients](planb/dnac_client_health.json) | `response[i].scoreDetail[j].scoreCategory.value`, puis `clientCount` et `scoreValue` au niveau du détail | 57 clients, dont 18 filaires et 39 sans fil. Scores respectifs des deux groupes de 100 et 79. |
+| [Incidents](planb/dnac_issues.json) | `response[i].status`, `priority` et `name` | Quatre incidents enregistrés, dont trois actifs, de priorités P1, P2 et P3. |
 
-### 2.2 — Combien d’appels pour ton rapport et comment gagner du temps ?
+La lecture des clients est la plus délicate. Il faut parcourir les détails du site, retrouver la catégorie par son nom et ne pas ajouter le total `ALL` aux sous-groupes. Un score de −1 indique qu’il n’y a aucun client dans la catégorie.
 
-<!-- Compte le jeton, les équipements et les trois ressources. Distingue un nouveau processus et la réutilisation d’un jeton valide. -->
+### 2.2 — Combien de requêtes nécessite le rapport ?
 
-À compléter.
+Sur DevNet, ce script effectue cinq appels pour un lancement réussi avec une seule page par ressource. Il demande un jeton par POST, puis lance quatre GET pour l’inventaire, le réseau, les clients et les incidents. Un processus qui reste actif pourrait conserver le jeton valide en mémoire, réutiliser la connexion HTTPS et lancer les lectures indépendantes en parallèle dans les limites de l’API. Il resterait alors quatre GET par cycle courant. En plan B, le script lit cinq fichiers et effectue **zéro appel réseau**.
 
-### 2.3 — Quelle différence avec une supervision SNMP ?
+### 2.3 — Quelle différence avec SNMP ?
 
-<!-- Compare la collecte de compteurs par équipement et les indicateurs déjà regroupés par le contrôleur. -->
+SNMP permet de lire des compteurs précis sur chaque équipement, par exemple les erreurs d’un port. Catalyst Center fournit aussi une vue consolidée des appareils, des clients et des incidents. Ici, l’adresse `10.10.20.82` relie directement l’incident P1 au commutateur injoignable. Un compteur d’interface aiderait ensuite à chercher la cause.
 
-À compléter.
+### Test du seuil
+
+Le score vaut 75. Le script signale donc une alerte aux seuils 80 et [100](captures/N2/seuil-100.md). Le contrôle complémentaire au seuil 75 ne déclenche aucune alerte de score, car la comparaison est strictement inférieure. Les alertes de joignabilité et de priorité restent indépendantes.
 
 ## Niveau 3 • Routeur IOS XE
 
