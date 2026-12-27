@@ -1,5 +1,7 @@
 # Atlas E59 · Mes captures
 
+Le dépôt contient **33 images** réparties entre les six niveaux. Les fichiers de données et rapports sous N1 et N2 sont des copies de preuve issues du plan B, pas des captures d’équipements réels.
+
 J’ai exécuté les six niveaux sur mon ordinateur en plan B. Les captures des 26 et 27 décembre 2026 distinguent les échanges avec Cisco des réponses d’entraînement. Les recadrages et les masques protègent les données d’accès et les chemins personnels. Les fichiers Markdown d’essai dans les sous-dossiers proviennent d’une vérification hors ligne séparée.
 
 ## N0 · Campus et authentification
@@ -64,6 +66,8 @@ Postman local le 26 décembre. Les deux dernières images montrent le refus sur 
 
 ## N1 · Inventaire Python
 
+[Copie du CSV d’inventaire en plan B](N1/inventaire.csv).
+
 <details>
 <summary>27/12/2026 · 20 h 45 · Exécution personnelle en mode DEVNET, arrêt au contrôle TLS</summary>
 
@@ -95,6 +99,8 @@ Le tableau de cinq équipements et le CSV proviennent du plan B.
 </details>
 
 ## N2 · Supervision
+
+[Copie du rapport de santé au seuil 80 en plan B](N2/rapport_sante.md).
 
 Le score reste à 75. Changer le seuil ne modifie pas les mesures.
 
@@ -249,5 +255,12 @@ La capture du cycle complet réunit deux contrôles hors ligne. Le premier montr
 <summary>Bonus · pytest en plan B, 10 tests et 3 sous-tests réussis · 27/12/2026</summary>
 
 ![Résultat de pytest sous Windows](N5/04-pytest.webp)
+
+</details>
+
+<details>
+<summary>Suite finale · 16 tests réussis · 27/12/2026</summary>
+
+![Résultat final des tests](N5/06-pytest-final.png)
 
 </details>
