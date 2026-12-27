@@ -89,7 +89,7 @@ La réservation ACI est active et le portail APIC est consultable dans le naviga
 
 Les commandes `python atlas.py inventaire` et `python atlas.py sante` reprennent les niveaux 1 et 2. Pour le cycle des deux objets, exécuter `python atlas.py etat`, puis `python atlas.py deployer` deux fois, contrôler avec `python atlas.py etat`, lancer `python atlas.py nettoyer` et terminer par `python atlas.py etat`. Si une lecture échoue, l’état reste inconnu. Contrôler toute modification partielle avant de poursuivre.
 
-En plan B, `python -m unittest -b -v` lance la suite complète de 16 tests hors ligne. La capture [06-pytest-final-masque.svg](captures/N5/06-pytest-final-masque.svg) documente cette vérification finale. Une exécution antérieure, conservée dans [04-pytest.webp](captures/N5/04-pytest.webp), montre 10 tests et 3 sous-tests réussis en 0,89 s avec pytest 9.2.0 sous Python 3.13.14. Les scénarios d’erreur sont simulés : ils ne valident pas une connexion à un équipement Cisco.
+En plan B, `python -m unittest -b -v` lance la suite complète de 16 tests hors ligne. La capture [transcription expurgée des 16 tests](captures/N5/06-pytest-final.md) documente cette vérification finale. Une exécution antérieure, conservée dans [04-pytest.webp](captures/N5/04-pytest.webp), montre 10 tests et 3 sous-tests réussis en 0,89 s avec pytest 9.2.0 sous Python 3.13.14. Les scénarios d’erreur sont simulés : ils ne valident pas une connexion à un équipement Cisco.
 
 Pour lancer la suite complète dans le venv activé, avec `PLAN_B=1` et `ETUDIANT=E59`, exécuter `python -m pip install pytest` puis `python -m pytest -v` depuis la racine du projet.
 
