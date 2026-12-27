@@ -147,7 +147,21 @@ Le port 830 était inaccessible pendant l’essai. Le XML du plan B provient de 
 
 ### 3.4 — Que montre la CLI en SSH ?
 
-Le poste a atteint le port 22 et affiché l’invite de vérification de clé d’hôte. Aucune sortie authentifiée de `show running-config interface Loopback159` n’a été recueillie. Lors d’un essai réel, il faudra relever la description et l’adresse avant la suppression. Les valeurs attendues figurent ci-dessus.
+Le poste a atteint le port 22 et affiché l’invite de vérification de clé d’hôte. Aucune session SSH authentifiée ni sortie CLI réelle n’a été recueillie. La commande à exécuter lors d’un accès authentifié est :
+
+```text
+show running-config interface Loopback159
+```
+
+**Exemple de sortie attendue, non observée sur le routeur :**
+
+```text
+interface Loopback159
+ description Projet Atlas - etudiant E59
+ ip address 10.100.59.1 255.255.255.255
+```
+
+Ces lignes décrivent la configuration prévue par le projet ; elles ne constituent pas une preuve de configuration réelle. La valeur et la description devront être relevées sur le routeur avant la suppression.
 
 ## Niveau 4 • Datacenter ACI
 
