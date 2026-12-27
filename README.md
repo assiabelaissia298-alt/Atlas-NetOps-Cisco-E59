@@ -9,7 +9,7 @@ J’ai exécuté les six niveaux en plan B sur mon poste. Le cas le plus parlant
 
 [27 captures classées](captures/README.md) · [Conformité à l’énoncé](CONFORMITE.md) · [Guide de la vidéo](captures/N5/demonstration.md)
 
-**Périmètre des résultats.** Mes essais réels ont rencontré des erreurs sur Catalyst Center et IOS XE. Je n’ai pas établi de panne APIC. Les créations, suppressions et relectures présentées ici sont locales. Les dix tests ont réussi sur mon poste avec unittest.
+**Périmètre des résultats.** Mes essais réels ont rencontré des erreurs sur Catalyst Center et IOS XE. Sur ACI, l’interface web était accessible, mais Python a refusé le certificat TLS. Les créations, suppressions et relectures présentées ici sont locales. Les dix tests ont réussi sur mon poste avec unittest.
 
 ## Vérification rapide sur un poste déjà équipé
 
@@ -79,7 +79,7 @@ Les écritures réelles nécessitent une réservation autorisée, des lectures v
 
 En local, `python datacenter.py` liste les tenants, applique le modèle complet et le relit. Les actions disponibles sont `lister`, `deployer`, `verifier` et `supprimer`. Le test de recréation enchaîne suppression, déploiement et vérification avant le nettoyage final. Le script contrôle le nom et la description du tenant, les cinq objets principaux et les relations du modèle.
 
-Le plan B du datacenter sert ici d’entraînement. Aucune panne de l’APIC n’a été observée. Pour valider cette partie en réel, tester d’abord le dossier APIC dans Postman, relever les objets dans l’interface du tenant, puis conserver des captures avant suppression et après recréation. Nettoyer et vérifier l’absence du tenant en fin de séance.
+Les opérations sur le tenant restent simulées. Le test HTTPS avec Python a échoué avant toute authentification. Pour valider cette partie en réel, tester d’abord le dossier APIC dans Postman, relever les objets dans l’interface du tenant, puis conserver des captures avant suppression et après recréation. Nettoyer et vérifier l’absence du tenant en fin de séance.
 
 ### Outil unique et tests
 
@@ -98,7 +98,15 @@ Les heures correspondent à l’horloge du poste de travail au Maroc. Les essais
 | 27/12/2026 · 17 h 35 à 17 h 40 | Catalyst 8000v Always On, GET du nom, des interfaces puis de `/restconf` sur HTTPS 443 | `404 Not Found`, corps HTML pour les trois lectures. | Aucune configuration reçue. Utiliser les fichiers RESTCONF fournis. |
 | 27/12/2026 · 17 h 43 à 17 h 45 | Tests TCP et ouverture SSH | Port 830, `TcpTestSucceeded : False`. Port 22, `TcpTestSucceeded : True`. SSH présente la clé d’hôte. | NETCONF inaccessible depuis ce poste pendant le test. L’invite SSH ne démontre pas une connexion authentifiée. |
 
-Le 27/12/2026, la [réservation ACI Simulator Always On](captures/N4/00-reservation.webp) apparaît active avec le statut `OK` dans I/O. Cette étape confirme le lancement du laboratoire. J’ai ensuite ouvert System → Dashboard. Edge affichait « Not secure ». La validité du certificat reste à vérifier avant toute nouvelle authentification. La consultation du tableau de bord ne confirme ni l’accès API ni la création du tenant.
+Le 27/12/2026, la [réservation ACI Simulator Always On](captures/N4/00-reservation.webp) apparaît active avec le statut `OK` dans I/O. Cette étape confirme le lancement du laboratoire. J’ai ensuite ouvert System → Dashboard. Edge affichait « Not secure ». Lors du contrôle suivant, Python a refusé le certificat. La consultation du tableau de bord ne confirme ni l’accès API ni la création du tenant.
+
+**27/12/2026 · ACI Simulator, contrôle HTTPS depuis mon poste.** J’ai lancé un GET sans identifiants sur `https://sandboxapicdc.cisco.com/` avec Python Requests. Extrait du terminal, sans le chemin utilisateur :
+
+```text
+ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1032)
+```
+
+La négociation TLS a échoué avant toute réponse HTTP. Cette vérification concernait la racine du site. Elle ne teste pas le mot de passe, les droits d’écriture ou la disponibilité de l’API après authentification. J’ai conservé la vérification TLS et distingué les opérations locales des observations dans le navigateur.
 
 Ces observations ne suffisent pas à identifier la cause du refus ni à conclure à une panne générale. Le bandeau qui cite Secure Firewall Management Center concerne un autre service.
 
