@@ -1,6 +1,6 @@
 # Atlas E59 · Mes captures
 
-Le dossier contient **33 pièces visuelles** réparties entre les six niveaux. Les fichiers de données et rapports sous N1 et N2 sont des copies de preuve issues du plan B, pas des captures d’équipements réels. La pièce `N5/06-pytest-final-masque.svg` est une version d’affichage expurgée : le chemin Windows personnel visible sur la ligne `rootdir` a été recouvert. L’original PNG a été retiré de la branche de finalisation.
+Le dossier contient **33 pièces visuelles** réparties entre les six niveaux. Les fichiers de données et rapports sous N1 et N2 sont des copies de preuve issues du plan B, pas des captures d’équipements réels. La preuve finale de 16 tests est conservée sous forme de [transcription expurgée](N5/06-pytest-final.md). La capture source affichait un chemin Windows personnel ; elle a été retirée plutôt que masquée par un calque réversible.
 
 J’ai exécuté les six niveaux sur mon ordinateur en plan B. Les captures des 26 et 27 décembre 2026 distinguent les échanges avec Cisco des réponses d’entraînement. Les recadrages et les masques protègent les données d’accès et les chemins personnels. Les fichiers Markdown d’essai dans les sous-dossiers proviennent d’une vérification hors ligne séparée.
 
@@ -261,6 +261,6 @@ La capture du cycle complet réunit deux contrôles hors ligne. Le premier montr
 <details>
 <summary>Suite finale · 16 tests réussis · 27/12/2026</summary>
 
-![Résultat final des tests, chemin local masqué](N5/06-pytest-final-masque.svg)
+[Consulter la transcription expurgée des 16 tests](N5/06-pytest-final.md).
 
 </details>
