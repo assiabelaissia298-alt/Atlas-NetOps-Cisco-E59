@@ -35,7 +35,7 @@ Avant publication, contrôler chaque image à 100 % (y compris les coins, la bar
 5. Ne jamais fabriquer une réponse Cisco, modifier un code HTTP, changer un résultat, ni transformer une sortie simulée en preuve réelle.
 6. Si un secret a été publié, le considérer comme compromis et le renouveler. Le masquage d'une capture ne révoque pas le secret.
 
-Les fichiers actuellement présents dans le dépôt doivent être revus visuellement avant de conclure qu'ils sont tous expurgés. Le nom `02-jeton-masque.webp` indique une intention de masquage, mais ne remplace pas cette vérification.
+Les fichiers actuellement présents dans le dépôt doivent être revus visuellement avant de conclure qu'ils sont tous expurgés. Le nom `02-jeton-masque.webp` indique une intention de masquage, mais ne remplace pas cette vérification. La capture finale de pytest contenant le chemin personnel `C:\\Users\\ABA\\...` a été expurgée dans `captures/N5/06-pytest-final-masque.svg` et l'original PNG a été retiré de la branche de finalisation. Le SVG masque la ligne `rootdir` ; il ne faut pas republier l'original. Les anciennes révisions Git peuvent encore contenir l'image : si ce chemin doit être supprimé de tout l'historique public, une purge d'historique coordonnée sera nécessaire.
 
 ## 4. Pièces manquantes pour une preuve ACI réelle
 
