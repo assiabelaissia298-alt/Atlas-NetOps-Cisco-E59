@@ -8,7 +8,7 @@ La consigne de la page 10 demande la sandbox réelle. Si les accès restent bloq
 |---|---|---|
 | 0:00–0:25 | `python atlas.py -h` | « J’ai réuni l’inventaire, la supervision et la configuration dans un seul outil. Je vais montrer comment je vérifie les ressources avant et après un déploiement. » Annoncer le mode utilisé. |
 | 0:25–0:55 | `python atlas.py etat` | « Je commence par lire l’état du routeur et du datacenter. » Lire les deux résultats. Si un objet existe déjà, le signaler. |
-| 0:55–2:05 | `python atlas.py deployer` | « La cible côté routeur est Loopback159, avec l’adresse 10.100.59.1/32. Côté ACI, le contrat permet au groupe web de joindre la base PostgreSQL sur TCP 5432. » Montrer la relecture des cinq objets. |
+| 0:55–2:05 | `python atlas.py deployer` | « La cible côté routeur est Loopback159, avec l’adresse 10.100.59.1/32. Côté ACI, le contrat permet au groupe web de joindre la base PostgreSQL sur TCP 5432. » Montrer la relecture des cinq objets. L’outil affiche les étapes 1/3, 2/3 et 3/3. |
 | 2:05–3:00 | `python atlas.py deployer` | « Je relance exactement la même commande. » Si « déjà là » apparaît, expliquer que le programme conserve les objets conformes. « C’est l’idempotence. Après une interruption, je peux relancer sans créer de doublons. » |
 | 3:00–3:35 | `python atlas.py etat` | Lire l’état. « La vérification porte sur la configuration des objets. Pour confirmer le trafic, il faudrait un test entre les serveurs. » |
 | 3:35–4:35 | `python atlas.py nettoyer` | « Le laboratoire est partagé. Je retire uniquement les objets de mon projet et je vérifie leur disparition. » Signaler toute erreur. |
