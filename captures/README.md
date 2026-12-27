@@ -64,6 +64,13 @@ Postman local le 26 décembre. Les trois dernières images montrent le refus sur
 
 ## N1 · Inventaire Python
 
+<details>
+<summary>27/12/2026 · 20 h 42 · Nouvelle réservation Catalyst Center, échec dans I/O</summary>
+
+![Authentication failed dans Quick Access](N1/03-catalyst-2042.webp)
+
+</details>
+
 Le tableau de cinq équipements et le CSV proviennent du plan B.
 
 <details>
