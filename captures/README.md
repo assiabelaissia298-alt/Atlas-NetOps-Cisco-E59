@@ -153,7 +153,14 @@ Les quatre premières preuves concernent les essais réels. Les suivantes prése
 
 ## N4 · Datacenter ACI
 
-Le premier tenant est ajouté aux six exemples, puis supprimé et recréé. Le terminal affiche « POST simulé ». Aucune vue de l’interface web APIC n’est disponible.
+<details>
+<summary>27/12/2026 · Réservation ACI active et statut OK dans I/O</summary>
+
+![Statut de la réservation](N4/00-reservation.webp)
+
+</details>
+
+Dans la simulation locale, le tenant E59 est ajouté aux six exemples, puis supprimé et recréé. Le terminal affiche « POST simulé ». Aucune vue de l’interface web APIC n’est disponible.
 
 <details>
 <summary>Liste, déploiement et contrôle du tenant · Screenshot 2026-12-27 184947.webp</summary>
