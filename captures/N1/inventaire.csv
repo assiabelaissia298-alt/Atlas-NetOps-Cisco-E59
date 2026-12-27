@@ -1,0 +1,6 @@
+﻿Nom;Adresse IP;Modèle;Version;État
+atlas-core-01;10.10.20.80;C9300-24U;17.9.4a;Reachable
+atlas-acc-01;10.10.20.81;C9300-24U;17.9.4a;Reachable
+atlas-acc-02;10.10.20.82;C9300-24U;17.9.4a;Unreachable
+atlas-wlc-01;10.10.20.51;C9800-CL-K9;17.9.4;Reachable
+atlas-ap-01;10.10.20.243;C9120AXE-E;17.9.4.27;Reachable
