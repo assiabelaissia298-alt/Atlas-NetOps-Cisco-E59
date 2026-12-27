@@ -21,6 +21,10 @@ Sous PowerShell, depuis le dossier du projet, lancer la commande suivante.
 
 Cette commande impose le plan B dans une copie temporaire, sans copier le fichier `.env`. Elle exécute les dix tests, produit l’inventaire et les deux rapports, puis rejoue le déploiement et le nettoyage. Le dossier local `resultats_locaux/` contient les trois sorties de la dernière exécution. Il est exclu de Git. La commande ne touche ni à la sandbox ni à l’état de travail du simulateur.
 
+### Vérifier le refus HTTP et l’idempotence sur un seul écran
+
+Dans PowerShell, lancer `.\venv\Scripts\python.exe .\outils\preuve_locale.py`. Ce [contrôle complémentaire](outils/preuve_locale.py) présente le message du programme face à une réponse HTTP 401 simulée, puis compte les écritures dans une copie temporaire de l’état. Le premier déploiement crée les deux objets. Le suivant doit conserver les deux configurations sans aucune écriture. Le nettoyage doit rétablir l’état initial. Ce test hors ligne ne prouve ni un rejet de mot de passe sur Cisco ni un déploiement réel.
+
 ## Installation
 
 Python 3.10 ou plus. Depuis la racine du dépôt, sur un nouveau poste Windows avec PowerShell, exécuter une seule fois les commandes suivantes.
