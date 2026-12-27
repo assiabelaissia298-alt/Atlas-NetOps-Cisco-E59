@@ -7,9 +7,9 @@ Le campus, le routeur de site et le datacenter sont les trois périmètres du pr
 
 J’ai exécuté les six niveaux en plan B sur mon poste. Le cas le plus parlant est celui du commutateur **atlas-acc-02**. L’inventaire le signale comme injoignable et l’incident P1 reprend son adresse. La supervision permet donc de passer d’une liste à une priorité d’intervention.
 
-[32 captures classées](captures/README.md) · [Conformité à l’énoncé](CONFORMITE.md) · [Guide de la vidéo](captures/N5/demonstration.md)
+[33 captures classées](captures/README.md) · [Conformité à l’énoncé](CONFORMITE.md) · [Guide de la vidéo](captures/N5/demonstration.md)
 
-**Périmètre des résultats.** Mes essais réels ont rencontré des erreurs sur Catalyst Center et IOS XE. Sur ACI, l’interface web était accessible, mais Python et Postman ont refusé le certificat TLS. Les créations, suppressions et relectures présentées ici sont locales. Les dix tests initiaux ont réussi sur mon poste avec unittest et pytest.
+**Périmètre des résultats.** Mes essais réels ont rencontré des erreurs sur Catalyst Center et IOS XE. Sur ACI, l’interface web était accessible, mais Python et Postman ont refusé le certificat TLS. Les créations, suppressions et relectures présentées ici sont locales. La suite complète de 16 tests automatisés réussit en local. Une capture antérieure documente séparément l’exécution initiale de 10 tests pytest et 3 sous-tests ; elle ne doit pas être confondue avec la suite complète.
 
 ## Vérification rapide sur un poste déjà équipé
 
@@ -47,9 +47,9 @@ En mode DevNet (`PLAN_B=0`), renseigner uniquement dans `.env` les adresses HTTP
 
 | Niveau | Action | Résultat et preuve |
 |---|---|---|
-| 0 · Postman | Envoyer les requêtes 1, 2, 7 puis 3 | [Six captures locales](captures/N0/) du 26 décembre. Cinq équipements, dont un injoignable. |
-| 1 · Inventaire | `python inventaire.py` | [Contrôle du CSV et des erreurs](captures/N1/controle-local.md) en plan B. |
-| 2 · Supervision | `python sante.py` | Score 75, 57 clients, trois incidents actifs. [Essai au seuil 100](captures/N2/seuil-100.md). |
+| 0 · Postman | Envoyer les requêtes 1, 2, 7 puis 3 | [Huit captures](captures/N0/) du 26 décembre. Cinq équipements, dont un injoignable. |
+| 1 · Inventaire | `python inventaire.py` | [CSV d’inventaire](captures/N1/inventaire.csv) issu des données du plan B et [contrôle des erreurs](captures/N1/controle-local.md). |
+| 2 · Supervision | `python sante.py` | [Rapport de santé](captures/N2/rapport_sante.md) issu des données du plan B : score 75, 57 clients, trois incidents actifs. [Essai au seuil 100](captures/N2/seuil-100.md). |
 | 3 · IOS XE | `python routeur.py lire` | [Trois lectures HTTP 404](captures/N3/) sur DevNet. [Cycle de la Loopback](captures/N3/essai-local.md) testé localement. |
 | 4 · ACI | `python datacenter.py lister` | [Simulation du tenant et de sa recréation](captures/N4/essai-local.md). [Tableau de bord APIC](captures/N4/00b-tableau-apic.webp) ouvert. [Recherche initiale sans résultat](captures/N4/00c-recherche-initiale.webp). Création et recréation à documenter. |
 | 5 · Orchestration | `python atlas.py -h` | [Deux déploiements et nettoyage simulés](captures/N5/essai-local.md) · [Vidéo à préparer](captures/N5/demonstration.md). |
@@ -89,7 +89,7 @@ Les opérations sur le tenant restent simulées. Le test HTTPS avec Python a éc
 
 Les commandes `python atlas.py inventaire` et `python atlas.py sante` reprennent les niveaux 1 et 2. Pour le cycle des deux objets, exécuter `python atlas.py etat`, puis `python atlas.py deployer` deux fois, contrôler avec `python atlas.py etat`, lancer `python atlas.py nettoyer` et terminer par `python atlas.py etat`. Si une lecture échoue, l’état reste inconnu. Contrôler toute modification partielle avant de poursuivre.
 
-En plan B, `python -m unittest -b -v` lance les 16 tests hors ligne. J’ai exécuté la suite initiale de 10 tests avec pytest 9.2.0 sous Python 3.13.14 le 27 décembre 2026. [Résultat sur mon poste](captures/N5/04-pytest.webp) — 10 tests et 3 sous-tests réussis en 0,89 s. Les sous-tests de gestion des erreurs simulent un refus HTTP 401, un délai dépassé et une sandbox injoignable.
+En plan B, `python -m unittest -b -v` lance la suite complète de 16 tests hors ligne. La capture [06-pytest-final.png](captures/N5/06-pytest-final.png) documente cette vérification finale. Une exécution antérieure, conservée dans [04-pytest.webp](captures/N5/04-pytest.webp), montre 10 tests et 3 sous-tests réussis en 0,89 s avec pytest 9.2.0 sous Python 3.13.14. Les scénarios d’erreur sont simulés : ils ne valident pas une connexion à un équipement Cisco.
 
 Pour lancer la suite complète dans le venv activé, avec `PLAN_B=1` et `ETUDIANT=E59`, exécuter `python -m pip install pytest` puis `python -m pytest -v` depuis la racine du projet.
 
