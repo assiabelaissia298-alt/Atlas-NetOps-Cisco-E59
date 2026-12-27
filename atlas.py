@@ -37,19 +37,22 @@ def deployer():
         r, d = routeur.etat(), dc.etat(s)
         if any(x not in ("absent", "conforme") for x in (r, d)):
             raise SystemExit("Conflit. Contrôle tes objets avant de poursuivre.")
+        print("1/3 Routeur :", end=" ")
         if r == "absent":
             routeur.creer()
             print(routeur.nom_loopback(), "créée")
         else:
             print(routeur.nom_loopback(), "déjà là")
+        print("2/3 Datacenter :", end=" ")
         if d == "absent":
             dc.deployer(s)
             print(dc.TENANT, "créé")
         else:
             print(dc.TENANT, "déjà là")
-        print("Vérification finale")
+        print("3/3 Vérification :")
         routeur.verifier()
         dc.verifier(s)
+        print("Déploiement terminé : les deux objets sont conformes.")
 
 
 def nettoyer():
