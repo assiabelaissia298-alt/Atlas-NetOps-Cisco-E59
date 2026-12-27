@@ -4,7 +4,7 @@ J’ai exécuté les six niveaux sur mon ordinateur en plan B. Les captures des 
 
 ## N0 · Campus et authentification
 
-Postman local le 26 décembre. Les trois dernières images montrent le refus sur DevNet le lendemain.
+Postman local le 26 décembre. Les deux dernières images montrent le refus sur DevNet le lendemain.
 
 <details>
 <summary>Demande locale · image(20261226-144201).webp</summary>
@@ -215,7 +215,14 @@ Dans la simulation locale, le tenant E59 est ajouté aux six exemples, puis supp
 
 ## N5 · Orchestration et qualité
 
-Les objets sont déjà présents au début de la capture de relance. Le premier déploiement complet reste visible uniquement dans la transcription du test séparé. Les deux dernières images montrent les contrôles sur mon poste.
+La capture du cycle complet réunit deux contrôles hors ligne. Le premier montre le message affiché pour un 401 simulé au niveau 1. Le second mesure les écritures locales de chaque étape au niveau 5.
+
+<details>
+<summary>27/12/2026 · N1 et N5 · Refus simulé, deux déploiements puis nettoyage</summary>
+
+![Cycle complet en plan B](N5/05-cycle-local.webp)
+
+</details>
 
 <details>
 <summary>Seconde exécution, état conforme puis nettoyage · Screenshot 2026-12-27 185131.webp</summary>

@@ -7,7 +7,7 @@ Le campus, le routeur de site et le datacenter sont les trois périmètres du pr
 
 J’ai exécuté les six niveaux en plan B sur mon poste. Le cas le plus parlant est celui du commutateur **atlas-acc-02**. L’inventaire le signale comme injoignable et l’incident P1 reprend son adresse. La supervision permet donc de passer d’une liste à une priorité d’intervention.
 
-[31 captures classées](captures/README.md) · [Conformité à l’énoncé](CONFORMITE.md) · [Guide de la vidéo](captures/N5/demonstration.md)
+[32 captures classées](captures/README.md) · [Conformité à l’énoncé](CONFORMITE.md) · [Guide de la vidéo](captures/N5/demonstration.md)
 
 **Périmètre des résultats.** Mes essais réels ont rencontré des erreurs sur Catalyst Center et IOS XE. Sur ACI, l’interface web était accessible, mais Python et Postman ont refusé le certificat TLS. Les créations, suppressions et relectures présentées ici sont locales. Les dix tests ont réussi sur mon poste avec unittest et pytest.
 
@@ -23,7 +23,7 @@ Cette commande impose le plan B dans une copie temporaire, sans copier le fichie
 
 ### Vérifier le refus HTTP et l’idempotence sur un seul écran
 
-Dans PowerShell, lancer `.\venv\Scripts\python.exe .\outils\preuve_locale.py`. Ce [contrôle complémentaire](outils/preuve_locale.py) présente le message du programme face à une réponse HTTP 401 simulée, puis compte les écritures dans une copie temporaire de l’état. Le premier déploiement crée les deux objets. Le suivant doit conserver les deux configurations sans aucune écriture. Le nettoyage doit rétablir l’état initial. Ce test hors ligne ne prouve ni un rejet de mot de passe sur Cisco ni un déploiement réel.
+Dans PowerShell, lancer `.\venv\Scripts\python.exe .\outils\preuve_locale.py`. Ce [contrôle complémentaire](outils/preuve_locale.py) présente le message du programme face à une réponse HTTP 401 simulée, puis compte les écritures dans une copie temporaire de l’état. Lors de mon [contrôle du 27 décembre](captures/N5/05-cycle-local.webp), le premier déploiement a effectué deux écritures locales et le second aucune. Le nettoyage a supprimé les deux objets. La lecture finale a confirmé leur absence. Ce test hors ligne ne prouve ni un rejet de mot de passe sur Cisco ni un déploiement réel.
 
 ## Installation
 

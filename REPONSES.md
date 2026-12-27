@@ -182,7 +182,7 @@ Au niveau 3, la cible est une interface déterminée d’un routeur. Le programm
 
 ### Déploiement, relance et nettoyage
 
-Sur mon poste, la seconde exécution indique « déjà là » pour les deux objets. Après nettoyage, les deux états indiquent « absent ». Le [journal de répétition](captures/N5/essai-local.md) montre les étapes obtenues avec `PLAN_B=1`.
+Le [compteur d’écritures locales](captures/N5/05-cycle-local.webp) passe de deux au premier déploiement à zéro au second. Sur mon poste, la seconde exécution indique « déjà là » pour les deux objets. Après nettoyage, les deux états indiquent « absent ». Le [journal de répétition](captures/N5/essai-local.md) montre les étapes obtenues avec `PLAN_B=1`.
 
 | Commande | Loopback159 | Atlas-E59 |
 |---|---|---|
