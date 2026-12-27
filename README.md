@@ -51,7 +51,7 @@ En mode DevNet (`PLAN_B=0`), renseigner uniquement dans `.env` les adresses HTTP
 | 1 · Inventaire | `python inventaire.py` | [CSV d’inventaire](captures/N1/inventaire.csv) issu des données du plan B et [contrôle des erreurs](captures/N1/controle-local.md). |
 | 2 · Supervision | `python sante.py` | [Rapport de santé](captures/N2/rapport_sante.md) issu des données du plan B : score 75, 57 clients, trois incidents actifs. [Essai au seuil 100](captures/N2/seuil-100.md). |
 | 3 · IOS XE | `python routeur.py lire` | [Trois lectures HTTP 404](captures/N3/) sur DevNet. [Cycle de la Loopback](captures/N3/essai-local.md) testé localement. |
-| 4 · ACI | `python datacenter.py lister` | [Simulation du tenant et de sa recréation](captures/N4/essai-local.md). [Tableau de bord APIC](captures/N4/00b-tableau-apic.webp) ouvert. [Recherche initiale sans résultat](captures/N4/00c-recherche-initiale.webp). Création et recréation à documenter. |
+| 4 · ACI | `python datacenter.py lister` | [Simulation du tenant et de sa recréation](captures/N4/essai-local.md). [Tableau de bord APIC](captures/N4/00b-tableau-apic.webp) ouvert. [Recherche initiale sans résultat](captures/N4/00c-recherche-initiale.webp). Les vues du tenant après création et recréation dans l’interface APIC restent manquantes. |
 | 5 · Orchestration | `python atlas.py -h` | [Deux déploiements et nettoyage simulés](captures/N5/essai-local.md) · [Vidéo à préparer](captures/N5/demonstration.md). |
 
 - N0 · [Réservation](captures/N0/07-reservation.webp) · [POST 401](captures/N0/08-refus.webp) · [Inventaire local](captures/N0/03-inventaire.webp) · [401 volontaire](captures/N0/04-sans-jeton.webp)
