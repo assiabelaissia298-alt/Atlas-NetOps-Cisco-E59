@@ -5,6 +5,8 @@ Les [incidents sur les sandboxes](README.md#journal-des-indisponibilités) sont 
 
 ## Niveau 0 • Postman • Catalyst Center
 
+[Réservation](captures/N0/07-reservation.webp) · [POST 401](captures/N0/08-refus.webp) · [Inventaire local](captures/N0/03-inventaire.webp) · [401 volontaire](captures/N0/04-sans-jeton.webp)
+
 Le 26 décembre 2026, le simulateur local a servi à comparer quatre requêtes. Le 27 décembre, la demande de jeton sur DevNet a échoué avant la lecture de l’inventaire.
 
 ### 0.1 — Pourquoi POST pour le jeton ?
@@ -71,6 +73,8 @@ Le code **200** décrit la réussite de la consultation. La valeur **Unreachable
 
 ## Niveau 1 • Inventaire Python
 
+[Terminal](captures/N1/01-inventaire.webp) · [CSV dans Excel](captures/N1/02-excel.webp)
+
 ### 1.1 — Pourquoi définir un délai ?
 
 Le délai de `commun.py` vaut 15 secondes. Avec Requests, il limite l’attente de connexion puis les périodes sans données pendant la lecture. Un échange peut durer plus de 15 secondes si des données arrivent régulièrement. Sans délai, un serveur silencieux pourrait bloquer tout l’inventaire.
@@ -81,7 +85,7 @@ Cette méthode lève une exception `HTTPError` pour une réponse 4xx ou 5xx. Le 
 
 ### 1.3 — Pourquoi utiliser .env ?
 
-L’adresse et le compte de la réservation changent indépendamment du code. Le fichier local `.env` permet de les adapter et reste exclu de Git. Sur le poste de travail, `git check-ignore .env` a renvoyé `.env` et `git ls-files -- .env` n’a renvoyé aucune ligne. Le dépôt contient seulement le modèle `.env.exemple` avec les champs d’accès vides.
+L’adresse et le compte de la réservation changent indépendamment du code. Le fichier local `.env` permet de les adapter et reste exclu de Git. Sur le poste de travail, `git check-ignore .env` a renvoyé `.env` et `git ls-files -- .env` n’a renvoyé aucune ligne. La commande `git log --all -- .env` n’a affiché aucun commit dans mon historique local accessible. Le dépôt contient seulement le modèle `.env.exemple` avec les champs d’accès vides.
 
 ### 1.4 — Quel risque présente verify=False ?
 
@@ -92,6 +96,8 @@ Désactiver la vérification du certificat empêche de confirmer l’identité d
 Le script écrit une ligne par équipement en conservant l’ordre de la réponse. Avec les données fournies, l’export contient cinq lignes de données et une ligne d’en-tête. Le séparateur est le point-virgule. Le [contrôle local](captures/N1/controle-local.md) précise aussi comment le traitement du 401 a été testé.
 
 ## Niveau 2 • Supervision
+
+[Seuil 80](captures/N2/01-seuil80.webp) · [Seuil 100](captures/N2/02-seuil100.webp)
 
 ### 2.1 — Les trois réponses ont-elles la même structure ?
 
@@ -119,6 +125,8 @@ Le score vaut 75. Le script signale donc une alerte aux seuils 80 et [100](captu
 
 ## Niveau 3 • Routeur IOS XE
 
+[Port 830](captures/N3/04-port830.webp) · [Avant et création](captures/N3/05-creation.webp) · [Après et suppression](captures/N3/06-netconf.webp) · [État final](captures/N3/07-apres.webp)
+
 ### 3.1 — Que donnent deux créations successives ?
 
 Les lectures DevNet du 27 décembre ont renvoyé du HTML avec `404 Not Found` sur [le nom](captures/N3/01-nom-404.webp), [les interfaces](captures/N3/02-interfaces-404.webp) et [la racine RESTCONF](captures/N3/03-restconf-404.webp). Aucun PUT réel n’a été tenté pendant ces essais.
@@ -143,9 +151,11 @@ Le poste a atteint le port 22 et affiché l’invite de vérification de clé d�
 
 ## Niveau 4 • Datacenter ACI
 
+[Déploiement simulé](captures/N4/01-tenant.webp) · [Recréation simulée](captures/N4/02-recreation.webp)
+
 ### 4.1 — Quel est l’effet du deuxième déploiement ?
 
-Dans l’[essai en plan B](captures/N4/essai-local.md), la liste passe de six à sept tenants au premier déploiement. Elle reste à sept au deuxième. Le tenant `Atlas-E59` conserve les mêmes cinq objets principaux. La répétition du modèle donne le même état final. Cette propriété permet de relancer l’automatisation sans créer un doublon. Le test de suppression puis recréation retrouve les mêmes objets. Le nettoyage ramène le total à six.
+Dans l’[essai automatisé en plan B](captures/N4/essai-local.md), la liste passe de six à sept tenants au premier déploiement. Elle reste à sept au deuxième. Le tenant `Atlas-E59` conserve les mêmes cinq objets principaux. La répétition du modèle donne le même état final. Cette propriété permet de relancer l’automatisation sans créer un doublon. Le test de suppression puis recréation retrouve les mêmes objets. Le nettoyage ramène le total à six.
 
 ### 4.2 — Comment fonctionne le contrat ?
 
@@ -168,9 +178,11 @@ Au niveau 3, la cible est une interface déterminée d’un routeur. Le programm
 
 ## Niveau 5 • Démonstration
 
+[Relance et nettoyage](captures/N5/01-relance.webp) · [Tests](captures/N5/02-tests.webp) · [Git](captures/N5/03-git.webp)
+
 ### Déploiement, relance et nettoyage
 
-Le [journal de répétition](captures/N5/essai-local.md) montre les étapes obtenues avec `PLAN_B=1`.
+Sur mon poste, la seconde exécution indique « déjà là » pour les deux objets. Après nettoyage, les deux états indiquent « absent ». Le [journal de répétition](captures/N5/essai-local.md) montre les étapes obtenues avec `PLAN_B=1`.
 
 | Commande | Loopback159 | Atlas-E59 |
 |---|---|---|

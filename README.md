@@ -5,6 +5,12 @@ Virtualisation des réseaux · Décembre 2026
 
 Le campus, le routeur de site et le datacenter sont les trois périmètres du projet. Le [carnet de réponses](REPONSES.md) relie les observations aux requêtes et aux données utilisées.
 
+J’ai exécuté les six niveaux en plan B sur mon poste. Le cas le plus parlant est celui du commutateur **atlas-acc-02**. L’inventaire le signale comme injoignable et l’incident P1 reprend son adresse. La supervision permet donc de passer d’une liste à une priorité d’intervention.
+
+[24 captures classées](captures/README.md) · [Conformité à l’énoncé](CONFORMITE.md) · [Guide de la vidéo](captures/N5/demonstration.md)
+
+**Périmètre des résultats.** Mes essais réels ont rencontré des erreurs sur Catalyst Center et IOS XE. Je n’ai pas établi de panne APIC. Les créations, suppressions et relectures présentées ici sont locales. Les dix tests ont réussi sur mon poste avec unittest.
+
 ## Vérification rapide sur un poste déjà équipé
 
 Sous PowerShell, depuis le dossier du projet, lancer la commande suivante.
@@ -43,6 +49,13 @@ En mode DevNet (`PLAN_B=0`), renseigner uniquement dans `.env` les adresses HTTP
 | 3 · IOS XE | `python routeur.py lire` | [Trois lectures HTTP 404](captures/N3/) sur DevNet. [Cycle de la Loopback](captures/N3/essai-local.md) testé localement. |
 | 4 · ACI | `python datacenter.py lister` | [Simulation du tenant et de sa recréation](captures/N4/essai-local.md). Session APIC et captures réelles à faire. |
 | 5 · Orchestration | `python atlas.py -h` | [Deux déploiements et nettoyage simulés](captures/N5/essai-local.md) · [Vidéo à préparer](captures/N5/demonstration.md). |
+
+- N0 · [Réservation](captures/N0/07-reservation.webp) · [POST 401](captures/N0/08-refus.webp) · [Inventaire local](captures/N0/03-inventaire.webp) · [401 volontaire](captures/N0/04-sans-jeton.webp)
+- N1 · [Terminal](captures/N1/01-inventaire.webp) · [CSV dans Excel](captures/N1/02-excel.webp)
+- N2 · [Seuil 80](captures/N2/01-seuil80.webp) · [Seuil 100](captures/N2/02-seuil100.webp)
+- N3 · [Port 830](captures/N3/04-port830.webp) · [Avant et création](captures/N3/05-creation.webp) · [Après et suppression](captures/N3/06-netconf.webp) · [État final](captures/N3/07-apres.webp)
+- N4 · [Déploiement simulé](captures/N4/01-tenant.webp) · [Recréation simulée](captures/N4/02-recreation.webp)
+- N5 · [Relance et nettoyage](captures/N5/01-relance.webp) · [Tests](captures/N5/02-tests.webp) · [Git](captures/N5/03-git.webp)
 
 ### Rejouer les requêtes Postman en local
 
@@ -95,7 +108,8 @@ Seuls `Loopback159` (`10.100.59.1/32`) et le tenant `Atlas-E59` sont prévus. Ap
 |---|---|---|
 | 27/12/2026 | Essais DevNet documentés ci-dessus | Aucune création observée. Aucune suppression envoyée. |
 | 27/12/2026 | Simulation E59, copie de test | Après nettoyage, la Loopback et le tenant sont absents. Un second nettoyage ne provoque aucune erreur. |
+| 27/12/2026 | Mon poste, plan B | Après la relance, les deux objets sont conformes. Après nettoyage, le routeur et le datacenter indiquent chacun « absent ». |
 
 ## Sources et méthode
 
-Énoncé *Projet NetOps Cisco – Atlas Distribution*, module `commun.py` et données du plan B fournis par le formateur. Les captures Postman proviennent des manipulations de l’étudiante. L’atelier local, la mise en forme des réponses, le développement Python et les tests hors ligne ont bénéficié d’une assistance ChatGPT / Codex. Toute simulation est identifiée séparément des essais sur DevNet.
+J’ai travaillé à partir de l’énoncé *Projet NetOps Cisco – Atlas Distribution*, du kit étudiant et des réponses enregistrées fournies par le formateur. J’ai utilisé ChatGPT et Codex pour développer les modules Python, préparer les tests, structurer les réponses et classer les preuves. J’ai exécuté les six niveaux en plan B et les dix tests sur mon ordinateur. Les transcriptions techniques issues d’une copie de travail sont identifiées séparément de mes captures.

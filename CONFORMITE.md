@@ -1,0 +1,44 @@
+# Vérification du projet · Atlas E59
+
+L’énoncé de douze pages fixe le rendu individuel au **30 décembre 2026**. Les pages 1 et 2 donnent le cadre, les pages 3 à 10 les exigences et le barème, puis les deux dernières pages attribuent les codes étudiants. E59 correspond à Loopback159, à 10.100.59.1/32 et au tenant Atlas-E59.
+
+## Contrôle des livrables
+
+| Niveau et pages | Critères vérifiés | Preuves et limites |
+|---|---|---|
+| 0 · p. 3 · 2 pts | Environnement, variables privées, Postman, POST du jeton, GET de la liste, refus volontaire, filtre par nom et analyse de l’échange | [Captures](captures/N0/). Les quatre échanges aboutissent localement avec un jeton fictif. La demande réelle de jeton échoue. Accès APIC à confirmer. |
+| 1 · p. 3–5 · 3 pts | [inventaire.py](inventaire.py) expose jeton, lire et equipements. Cinq colonnes, export CSV séparé par des points-virgules et gestion des erreurs | [Terminal et Excel](captures/N1/). Le 401 est testé automatiquement. Il manque les deux captures personnelles demandées sur la sandbox, inventaire puis faux mot de passe. Le refus Postman ne les remplace pas. |
+| 2 · p. 5–6 · 3 pts | [sante.py](sante.py) réutilise l’inventaire, lit les trois ressources, gère −1, trie les incidents actifs et applique les trois critères d’alerte | [Deux rapports](captures/N2/) aux seuils 80 et 100. Score 75, 57 clients, un équipement injoignable et deux incidents urgents. |
+| 3 · p. 6–7 · 4 pts | [routeur.py](routeur.py) calcule le nom et l’IP. Lecture, PUT limité à E59, vérification, get-config filtré, suppression répétable. Les quatre premières actions sont enchaînées par défaut. | [Avant, après et suppression](captures/N3/). Les codes 201 et 204 et l’adaptation XML sont simulés. Aucune sortie CLI réelle. L’interface de gestion reste hors du périmètre d’écriture. |
+| 4 · p. 7–9 · 4 pts | [datacenter.py](datacenter.py) prévoit session et cookie, liste, modèle complet en un POST, relecture et suppression. VRF, BD, sous-réseau 10.159.1.1/24, profil, EPG web et db, contrat et filtre TCP 5432 | [Déploiement et recréation](captures/N4/) en local. Il manque les deux vues APIC, après création puis après recréation. Aucun incident APIC documenté. |
+| 5 · p. 9–10 · 2 pts | [atlas.py](atlas.py) propose les cinq commandes et l’aide. Contrôle avant écriture, relecture, deuxième déploiement et nettoyage répétable | [Relance, nettoyage et tests](captures/N5/). La capture personnelle commence à la fin du premier passage. La vidéo sur sandbox réelle reste à produire. |
+| Qualité · p. 2 et 10 · 2 pts | Installation, commandes, modèle de configuration, secrets exclus, objets personnels et nettoyage | [Contrôles Git](captures/N5/03-git.webp). Un commit par niveau. Absence finale constatée en simulation uniquement. Aucune création réelle documentée. |
+
+Les points indiquent le barème. Seul le formateur valide les équivalences du plan B. Les fichiers `inventaire.csv`, `rapport_sante.md` et `rapport_sante_100.md` sont conservés localement et illustrés par des captures, conformément à l’exclusion des fichiers générés en page 9.
+
+## Les 21 questions
+
+Chaque numéro renvoie à la même rubrique dans [REPONSES.md](REPONSES.md).
+
+| Questions | Contenu vérifié dans l’ordre | Portée |
+|---|---|---|
+| 0.1 à 0.6 | POST, en-tête et expiration, inventaire, 401, cinq codes HTTP, liste et champs JSON | Six réponses et décomposition du GET réussi. |
+| 1.1 à 1.4 | Délai, raise_for_status, .env, certificat TLS | Quatre réponses techniques. |
+| 2.1 à 2.3 | Structures JSON, nombre d’appels et optimisation, comparaison SNMP | Trois réponses. Cinq appels théoriques en ligne, zéro en plan B. |
+| 3.1 à 3.4 | Deux PUT, PUT/PATCH/POST, YANG et CLI | 3.1 et 3.3 illustrées hors ligne. Pour 3.4, seule l’invite SSH est attestée. |
+| 4.1 à 4.4 | Relance, contrat, interface APIC et intention | 4.1 repose sur la simulation. 4.3 donne les correspondances attendues, sans observation de l’interface. |
+
+## Justification du plan B
+
+- **Catalyst Center** — Réservation active, échec dans I/O et 401 pendant la demande de jeton. L’accès était bloqué lors des essais. La cause reste indéterminée.
+- **IOS XE** — Trois lectures RESTCONF ont reçu 404. Le test TCP 830 a échoué. L’énoncé permet explicitement le plan B pour NETCONF dans ce cas. Le port 22 accessible ne démontre pas une session SSH authentifiée.
+- **ACI** — La simulation reproduit le modèle. Les incidents des autres services ne justifient pas une indisponibilité de l’APIC. Récupérer les vues si disponibles ou, en cas d’échec réel, conserver date, action et message exact.
+- **Démonstration** — La page 10 demande la sandbox réelle. Si elle reste inaccessible, demander au formateur si une démonstration mixte ou locale documentée convient avant d’enregistrer.
+
+## Historique et bonus
+
+Initialisation `aee8e38` puis N0 `39eef42`, N1 `d878098`, N2 `e896b45`, N3 `80e13b7`, N4 `13484d0` et N5 `445ba0c`. Les preuves personnelles sont regroupées dans un commit documentaire ultérieur.
+
+Le module commun et les onze fichiers du plan B correspondent au kit. Les données d’authentification fictives du kit sont des exemples pédagogiques. Les captures retenues ne montrent aucune valeur de jeton. Le contrôle de l’historique porte sur les révisions accessibles. Il ne couvre pas les fichiers privés restés sur le poste.
+
+[Les dix tests](captures/N5/02-tests.webp) sont documentés sous unittest. Le bonus cite pytest, dont aucune exécution n’est attestée. Ansible et Webex sont facultatifs et ne sont pas revendiqués.
