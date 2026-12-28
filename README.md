@@ -7,7 +7,7 @@ Le campus, le routeur de site et le datacenter sont les trois périmètres du pr
 
 J’ai exécuté les six niveaux en plan B sur mon poste. Le cas le plus parlant est celui du commutateur **atlas-acc-02**. L’inventaire le signale comme injoignable et l’incident P1 reprend son adresse. La supervision permet donc de passer d’une liste à une priorité d’intervention.
 
-[37 pièces de preuve classées](captures/README.md) · [Conformité à l’énoncé](CONFORMITE.md) · [Sécurité et portée des preuves](SECURITE_ET_PREUVES.md) · [Guide de la vidéo](captures/N5/demonstration.md)
+[37 pièces de preuve classées](captures/README.md) · [Conformité à l’énoncé](CONFORMITE.md) · [Guide de la vidéo](captures/N5/demonstration.md)
 
 **Périmètre des résultats.** Sur ACI, le tenant `Atlas-E59` a été déployé et relu sur la sandbox réelle le 27/12/2026 : [déploiement HTTP 200](captures/N4/03-reel-deploiement.png), [relecture des cinq objets](captures/N4/04-reel-verification.png), [liste des tenants](captures/N4/05-reel-liste.png) et [arbre du tenant](captures/N4/06-reel-arbre.png). La suppression et la recréation sont illustrées en plan B. Catalyst Center et IOS XE ont renvoyé des erreurs ; leurs résultats sont en plan B. Les 16 tests automatisés réussissent en local.
 
@@ -122,13 +122,16 @@ La négociation TLS a échoué avant toute réponse HTTP. Cette vérification co
 
 Ces observations ne suffisent pas à identifier la cause du refus ni à conclure à une panne générale. Le bandeau qui cite Secure Firewall Management Center concerne un autre service.
 
+**27/12/2026 · vers 22 h 25 · ACI, déploiement réussi.** Avec `VERIFIER_TLS=0`, réglage prévu par le kit pour la sandbox, le POST a renvoyé HTTP 200 et les cinq objets ont été relus. Le tenant est [visible dans l’APIC](captures/N4/05-reel-liste.png).
+
 ## Objets réservés à E59 et nettoyage
 
 Seuls `Loopback159` (`10.100.59.1/32`) et le tenant `Atlas-E59` sont prévus. Après chaque écriture, relire l’état. En fin de séance, retirer uniquement les objets personnels et vérifier leur absence.
 
 | Séance | Périmètre | Résultat |
 |---|---|---|
-| 27/12/2026 | Essais DevNet documentés ci-dessus | Aucune création observée. Aucune suppression envoyée. |
+| 27/12/2026 | Catalyst Center et IOS XE, essais DevNet | Aucune création observée. Aucune suppression envoyée. |
+| 27/12/2026 | ACI, sandbox réelle | Tenant `Atlas-E59` [déployé](captures/N4/03-reel-deploiement.png) et [relu](captures/N4/04-reel-verification.png). Je l’ai ensuite supprimé ; la suppression n’a pas de capture jointe. |
 | 27/12/2026 | Simulation E59, copie de test | Après nettoyage, la Loopback et le tenant sont absents. Un second nettoyage ne provoque aucune erreur. |
 | 27/12/2026 | Mon poste, plan B | Après la relance, les deux objets sont conformes. Après nettoyage, le routeur et le datacenter indiquent chacun « absent ». |
 
