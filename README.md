@@ -80,7 +80,7 @@ Le fichier `.env` est privé et exclu de Git. Ne publiez aucun mot de passe, jet
 
 Le modèle `.env.exemple` privilégie le plan B : `ETUDIANT=E59`, `PLAN_B=1`, `VERIFIER_TLS=1` et `ECRITURES` vide. Les données de référence sont conservées dans [planb/](planb/). Ce mode ne valide ni les identifiants Cisco ni la disponibilité d’un équipement.
 
-Pour un essai DevNet, renseigner les paramètres d’accès dans le fichier local `.env` : `DNAC_URL`, `APIC_URL`, `XE_HOST` et les identifiants associés. Conserver `VERIFIER_TLS=1) par défaut. La valeur `VERIFIER_TLS=0` n’est prévue que pour les sandboxes à certificat autosigné. Les écritures doivent rester désactivées tant que l’accès, l’état initial et l’autorisation de modification ne sont pas confirmés.
+Pour un essai DevNet, renseigner les paramètres d’accès dans le fichier local `.env` : `DNAC_URL`, `APIC_URL`, `XE_HOST` et les identifiants associés. Conserver `VERIFIER_TLS=1` par défaut. La valeur `VERIFIER_TLS=0` n’est prévue que pour les sandboxes à certificat autosigné. Les écritures doivent rester désactivées tant que l’accès, l’état initial et l’autorisation de modification ne sont pas confirmés.
 
 ## Commandes utiles
 
