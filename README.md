@@ -137,4 +137,4 @@ Seuls `Loopback159` (`10.100.59.1/32`) et le tenant `Atlas-E59` sont prévus. Ap
 
 ## Sources et méthode
 
-J’ai exécuté les six niveaux en plan B sur mon ordinateur avec les données du kit étudiant. J’ai conservé mes captures et distingué les résultats locaux de mes essais sur Cisco. ChatGPT et Codex m’ont aidée à développer les scripts, à préparer les tests et à structurer les réponses et les preuves.
+J’ai exécuté les six niveaux en plan B sur mon ordinateur avec les données du kit étudiant. J’ai conservé mes captures et distingué les résultats locaux de mes essais sur Cisco.
