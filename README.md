@@ -1,140 +1,117 @@
-# Atlas Distribution · NetOps Cisco
+# Atlas Distribution — NetOps Cisco
 
 **Assia Belaissia · E59 · GSR2 · ENSA de Tanger**  
-Virtualisation des réseaux · Décembre 2026
+Projet d’ingénierie réseau · Décembre 2026
 
-Le campus, le routeur de site et le datacenter sont les trois périmètres du projet. Le [carnet de réponses](REPONSES.md) relie les observations aux requêtes et aux données utilisées.
+## Présentation
 
-J’ai exécuté les six niveaux en plan B sur mon poste. Le cas le plus parlant est celui du commutateur **atlas-acc-02**. L’inventaire le signale comme injoignable et l’incident P1 reprend son adresse. La supervision permet donc de passer d’une liste à une priorité d’intervention.
+Ce projet met en œuvre une chaîne de gestion et d’automatisation réseau organisée en six niveaux, du diagnostic par API à l’orchestration de ressources Cisco. Le périmètre couvre le campus, le routeur de site et le datacenter.
 
-[37 pièces de preuve classées](captures/README.md) · [Conformité à l’énoncé](CONFORMITE.md) · [Guide de la vidéo](captures/N5/demonstration.md)
+Le scénario commun s’appuie sur cinq équipements. L’inventaire identifie notamment le commutateur **atlas-acc-02** (`10.10.20.82`) comme injoignable. La supervision rapproche cet état d’un incident prioritaire afin de faciliter l’analyse et la priorisation d’une intervention.
 
-**Périmètre des résultats.** Sur ACI, le tenant `Atlas-E59` a été déployé et relu sur la sandbox réelle le 27/12/2026 : [déploiement HTTP 200](captures/N4/03-reel-deploiement.png), [relecture des cinq objets](captures/N4/04-reel-verification.png), [liste des tenants](captures/N4/05-reel-liste.png) et [arbre du tenant](captures/N4/06-reel-arbre.png). La suppression et la recréation sont illustrées en plan B. Catalyst Center et IOS XE ont renvoyé des erreurs ; leurs résultats sont en plan B. Les 16 tests automatisés réussissent en local.
+Le [carnet de réponses](REPONSES.md) détaille les choix techniques et les observations. La [conformité à l’énoncé](CONFORMITE.md) met en correspondance les exigences et les preuves. L’[index des captures](captures/README.md) répertorie les éléments visuels.
 
-## Vérification rapide sur un poste déjà équipé
+## Architecture et parcours
 
-Sous PowerShell, depuis le dossier du projet, lancer la commande suivante.
+| Niveau | Objectif | Technologies et livrables | Résultat vérifié |
+|---|---|---|---|
+| **N0 — Postman** | Interroger les API et analyser les réponses HTTP | Postman, Catalyst Center, variables d’environnement, jeton d’accès | Échanges locaux documentés ; demande réelle de jeton Catalyst Center refusée en HTTP 401. |
+| **N1 — Inventaire** | Recenser les équipements et exporter leurs attributs | Python, Requests, JSON, CSV, fichier `.env` | Inventaire de cinq équipements à partir des données du plan B ; export CSV et gestion des erreurs testés localement. |
+| **N2 — Supervision** | Consolider l’état du réseau, des clients et des incidents | Python, données Catalyst Center, seuils d’alerte, rapport Markdown | Score réseau de 75/100, 57 clients et trois incidents actifs dans le jeu de données fourni. |
+| **N3 — IOS XE** | Lire et gérer une interface de routeur | RESTCONF, NETCONF, YANG, IOS XE, SSH | Lectures DevNet en HTTP 404 et port NETCONF 830 inaccessible pendant les essais ; cycle de configuration vérifié en plan B. |
+| **N4 — ACI/APIC** | Déployer et relire une politique de datacenter | Cisco ACI, APIC, API REST, tenant, VRF, BD, EPG et contrat | Déploiement réel du tenant `Atlas-E59` avec réponse HTTP 200 et relecture des cinq objets ; suppression réalisée, sans capture dédiée. |
+| **N5 — Orchestration** | Coordonner les opérations et contrôler leur répétition | Python, CLI, contrôles d’état, idempotence, tests automatisés | Cycle complet de déploiement, relance et nettoyage vérifié en plan B. |
 
-```powershell
-.\venv\Scripts\python.exe .\outils\verifier_local.py
-```
+### Architecture logique
 
-Cette commande impose le plan B dans une copie temporaire, sans copier le fichier `.env`. Elle exécute les 16 tests, produit l’inventaire et les deux rapports, puis rejoue le déploiement et le nettoyage. Le dossier local `resultats_locaux/` contient les trois sorties de la dernière exécution. Il est exclu de Git. La commande ne touche ni à la sandbox ni à l’état de travail du simulateur.
+- **Campus :** Catalyst Center fournit les données d’inventaire, de santé, de clients et d’incidents. Les niveaux N0 à N2 exploitent ces ressources.
+- **Routeur de site :** le niveau N3 cible l’interface personnelle `Loopback159`, associée à `10.100.59.1/32`.
+- **Datacenter :** le niveau N4 déploie le tenant ACI `Atlas-E59` et ses cinq objets principaux : VRF, bridge domain, deux EPG et contrat.
+- **Orchestration :** le niveau N5 vérifie l’état des deux ressources, crée uniquement les éléments absents, relit le résultat et nettoie les objets du projet.
 
-### Vérifier le refus HTTP et l’idempotence sur un seul écran
+## Résultats et limites des essais
 
-Dans PowerShell, lancer `.\venv\Scripts\python.exe .\outils\preuve_locale.py`. Ce [contrôle complémentaire](outils/preuve_locale.py) présente le message du programme face à une réponse HTTP 401 simulée, puis compte les écritures dans une copie temporaire de l’état. Lors de mon [contrôle du 27 décembre](captures/N5/05-cycle-local.webp), le premier déploiement a effectué deux écritures locales et le second aucune. Le nettoyage a supprimé les deux objets. La lecture finale a confirmé leur absence. Ce test hors ligne ne prouve ni un rejet de mot de passe sur Cisco ni un déploiement réel.
+Les résultats réels et les simulations sont volontairement distingués.
+
+### Catalyst Center
+
+Les essais sur la sandbox DevNet n’ont pas permis d’obtenir un jeton : Catalyst Center a renvoyé **HTTP 401 Unauthorized** et l’interface de réservation a affiché « Authentication failed ». Un essai ultérieur du script d’inventaire s’est arrêté lors de la validation TLS. Aucun inventaire distant n’a donc été récupéré pendant ces séances. Les niveaux N1 et N2 ont été vérifiés avec les fichiers de données fournis dans `planb/`.
+
+### IOS XE
+
+Les trois lectures effectuées sur Catalyst 8000v ont renvoyé **HTTP 404 Not Found** avec un corps HTML. Le port NETCONF **830** n’était pas joignable depuis le poste au moment du contrôle. Le port SSH 22 répondait, mais l’invite de vérification de clé d’hôte ne constitue pas une session SSH authentifiée. Aucune configuration réelle de Loopback n’est revendiquée. Le cycle RESTCONF/NETCONF présenté dans les preuves correspond au plan B.
+
+### Cisco ACI / APIC
+
+Après les premiers refus de validation du certificat autosigné, j’ai utilisé le réglage `VERIFIER_TLS=0` prévu par le kit pour cette sandbox. Le déploiement du tenant `Atlas-E59` a alors reçu **HTTP 200**. La relecture a confirmé les cinq objets attendus ; la liste des tenants et l’arbre du tenant sont également documentés. J’ai ensuite supprimé le tenant. La suppression réelle n’a pas de capture dédiée. La recréation et les cycles répétés présentés dans les autres preuves sont des simulations locales, et non des opérations APIC réelles.
+
+La désactivation de la vérification TLS ne confirme pas l’identité du serveur. Elle est limitée à cet environnement de laboratoire et ne doit pas être reprise en production.
+
+### Orchestration et tests
+
+Le plan B permet de rejouer les scénarios sans envoyer de requêtes aux équipements Cisco. Le contrôle local documente deux écritures au premier déploiement, aucune écriture lors de la relance, puis le nettoyage des deux objets. Les tests automatisés couvrent notamment les conflits, les erreurs HTTP, l’idempotence, la protection de l’interface de gestion et le nettoyage partiel.
+
+La transcription [des tests du 27 décembre](captures/N5/06-pytest-final.md) rapporte 16 tests et 3 sous-tests réussis. Le workflow GitHub Actions exécute pour sa part `python -m unittest discover -b -v` sous Python 3.12. Ces deux modes d’exécution sont distincts. Le résultat d’une exécution locale ne doit pas être interprété comme un résultat CI ; l’état du workflow est à vérifier dans l’onglet Actions du dépôt.
 
 ## Installation
 
-Python 3.10 ou plus. Depuis la racine du dépôt, sur un nouveau poste Windows avec PowerShell, exécuter une seule fois les commandes suivantes.
+Prérequis : **Python 3.10 ou plus**.
+
+Sous Windows, depuis la racine du dépôt :
 
 ```powershell
 python -m venv venv
-.\venv\Scripts\python.exe -m pip install -r requirements.txt
+.\\venv\\Scripts\\python.exe -m pip install -r requirements.txt
 if (-not (Test-Path .env)) { Copy-Item .env.exemple .env }
 ```
 
-Sous Linux ou macOS, utiliser `python3 -m venv venv`, `source venv/bin/activate`, puis `python -m pip install -r requirements.txt`. Copier `.env.exemple` vers `.env` seulement si ce dernier n’existe pas encore.
+Sous Linux ou macOS :
 
-## Configuration
-
-Le modèle démarre en lecture locale avec `ETUDIANT=E59`, `PLAN_B=1`, `VERIFIER_TLS=1` et `ECRITURES` vide. Le plan B lit les réponses enregistrées dans [planb/](planb/). Il ne valide ni les identifiants Cisco ni la disponibilité d’un équipement.
-
-En mode DevNet (`PLAN_B=0`), renseigner uniquement dans `.env` les adresses HTTPS `DNAC_URL` et `APIC_URL`, le nom d’hôte `XE_HOST` sans protocole et les identifiants des sessions actives. Garder `VERIFIER_TLS=1` par défaut. Le kit prévoit `VERIFIER_TLS=0` pour les seules sandboxes à certificat autosigné. Vérifier que `git check-ignore .env` renvoie `.env`. Ne jamais publier les mots de passe, cookies ou jetons de session.
-
-## Parcours et résultats
-
-| Niveau | Action | Résultat et preuve |
-|---|---|---|
-| 0 · Postman | Envoyer les requêtes 1, 2, 7 puis 3 | [Huit captures](captures/N0/) du 26 décembre. Cinq équipements, dont un injoignable. |
-| 1 · Inventaire | `python inventaire.py` | [CSV d’inventaire](captures/N1/inventaire.csv) issu des données du plan B et [contrôle des erreurs](captures/N1/controle-local.md). |
-| 2 · Supervision | `python sante.py` | [Rapport de santé](captures/N2/rapport_sante.md) issu des données du plan B : score 75, 57 clients, trois incidents actifs. [Essai au seuil 100](captures/N2/seuil-100.md). |
-| 3 · IOS XE | `python routeur.py lire` | [Trois lectures HTTP 404](captures/N3/) sur DevNet. [Cycle de la Loopback](captures/N3/essai-local.md) testé localement. |
-| 4 · ACI | `python datacenter.py lister` | Réel : [déploiement HTTP 200](captures/N4/03-reel-deploiement.png), [relecture des cinq objets](captures/N4/04-reel-verification.png), [liste des tenants](captures/N4/05-reel-liste.png) et [arbre du tenant](captures/N4/06-reel-arbre.png). [Suppression et recréation simulées](captures/N4/essai-local.md). |
-| 5 · Orchestration | `python atlas.py -h` | [Deux déploiements et nettoyage simulés](captures/N5/essai-local.md) · [Vidéo à préparer](captures/N5/demonstration.md). |
-
-- N0 · [Réservation](captures/N0/07-reservation.webp) · [POST 401](captures/N0/08-refus.webp) · [Inventaire local](captures/N0/03-inventaire.webp) · [401 volontaire](captures/N0/04-sans-jeton.webp)
-- N1 · [Terminal](captures/N1/01-inventaire.webp) · [CSV dans Excel](captures/N1/02-excel.webp)
-- N2 · [Seuil 80](captures/N2/01-seuil80.webp) · [Seuil 100](captures/N2/02-seuil100.webp)
-- N3 · [Port 830](captures/N3/04-port830.webp) · [Avant et création](captures/N3/05-creation.webp) · [Après et suppression](captures/N3/06-netconf.webp) · [État final](captures/N3/07-apres.webp)
-- N4 · [Déploiement simulé](captures/N4/01-tenant.webp) · [Recréation simulée](captures/N4/02-recreation.webp)
-- N5 · [Relance et nettoyage](captures/N5/01-relance.webp) · [Tests](captures/N5/02-tests.webp) · [Git](captures/N5/03-git.webp)
-
-### Rejouer les requêtes Postman en local
-
-Pour reproduire le scénario sans compte Cisco, lancer `python outils/campus_local.py postman` et importer [01_LOCAL.json](outils/01_LOCAL.json) dans Postman Desktop. Conserver `http://127.0.0.1:8765` et **No Auth** pour la demande du jeton fictif. Exécuter 1, 2, 7 puis 3. Arrêter le serveur avec Ctrl+C. La commande `python outils/campus_local.py demo` rejoue aussi ces quatre échanges dans le terminal.
-
-### Inventaire du campus
-
-`python inventaire.py` affiche les cinq colonnes demandées et écrit `inventaire.csv` dans le dossier du projet. Le fichier est régénérable et exclu de Git. Un échec d’authentification arrête la lecture avant l’export. Un CSV existant peut alors dater d’une exécution précédente.
-
-### Supervision
-
-`python sante.py` crée `rapport_sante.md` au seuil de 80. Pour reproduire le deuxième essai, exécuter `python sante.py --seuil 100` et ouvrir `rapport_sante_100.md`. La date de génération figure en haut du rapport. En plan B, les mesures elles-mêmes proviennent du jeu de données enregistré. Les sorties de travail sont ignorées par Git. Le dossier des preuves conserve une transcription du deuxième essai.
-
-### Routeur IOS XE
-
-Avec `PLAN_B=1`, exécuter `python routeur.py` pour afficher les interfaces, créer la Loopback locale, la relire et afficher son XML. Pour contrôler chaque étape, passer une action à la fois à `python routeur.py` dans l’ordre `lire`, `creer`, `creer`, `verifier`, `netconf`, `lire`, `supprimer`. La seconde création du niveau 3 sert à observer un remplacement.
-
-Les écritures réelles nécessitent une réservation autorisée, des lectures valides, la vérification des serveurs et l’activation explicite de `ECRITURES=E59` dans le fichier privé. La lecture NETCONF exige une clé d’hôte déjà vérifiée. L’interface de gestion est exclue des écritures. Une occupation inattendue du nom ou de l’adresse bloque la modification. En simulation, les changements vont dans `.etat_planb_E59.json`, jamais dans les réponses d’origine.
-
-### Datacenter ACI
-
-En local, `python datacenter.py` liste les tenants, applique le modèle complet et le relit. Les actions disponibles sont `lister`, `deployer`, `verifier` et `supprimer`. Le test de recréation enchaîne suppression, déploiement et vérification avant le nettoyage final. Le script contrôle le nom et la description du tenant, les cinq objets principaux et les relations du modèle.
-
-Après les refus TLS décrits dans le journal, le déploiement a réussi sur la sandbox avec la vérification du certificat désactivée, comme le prévoit le kit. Ce réglage ne garantit pas l’identité du serveur et ne convient pas à la production. Preuves : [déploiement HTTP 200](captures/N4/03-reel-deploiement.png), [relecture des cinq objets](captures/N4/04-reel-verification.png), [liste des tenants](captures/N4/05-reel-liste.png) et [arbre du tenant](captures/N4/06-reel-arbre.png).
-
-### Outil unique et tests
-
-Les commandes `python atlas.py inventaire` et `python atlas.py sante` reprennent les niveaux 1 et 2. Pour le cycle des deux objets, exécuter `python atlas.py etat`, puis `python atlas.py deployer` deux fois, contrôler avec `python atlas.py etat`, lancer `python atlas.py nettoyer` et terminer par `python atlas.py etat`. Si une lecture échoue, l’état reste inconnu. Contrôler toute modification partielle avant de poursuivre.
-
-En plan B, `python -m unittest -b -v` lance la suite complète de 16 tests hors ligne. La capture [transcription expurgée des 16 tests](captures/N5/06-pytest-final.md) documente cette vérification finale. Une exécution antérieure, conservée dans [04-pytest.webp](captures/N5/04-pytest.webp), montre 10 tests et 3 sous-tests réussis en 0,89 s avec pytest 9.2.0 sous Python 3.13.14. Les scénarios d’erreur sont simulés : ils ne valident pas une connexion à un équipement Cisco.
-
-Pour lancer la suite complète dans le venv activé, avec `PLAN_B=1` et `ETUDIANT=E59`, exécuter `python -m pip install pytest` puis `python -m pytest -v` depuis la racine du projet.
-
-La démonstration finale demandée par le cours dure cinq minutes sur les sandboxes réelles. Voir le [déroulé et les preuves à réunir](captures/N5/demonstration.md).
-
-## Journal des indisponibilités
-
-Les heures correspondent à l’horloge du poste de travail au Maroc. Les essais du 27 décembre concernent les services DevNet. Les captures locales du 26 décembre documentent l’entraînement avec les données fournies.
-
-| Date et heure | Service et action | Observation | Décision |
-|---|---|---|---|
-| 27/12/2026 · 15 h 04 à 16 h 25 | Catalyst Center Always On, quatre lancements | Réservation `Active` mais `Authentication failed` dans I/O. L’écran de connexion affiche `Login Failed`. | L’activation de la réservation ne garantit pas l’accès au contrôleur. |
-| 27/12/2026 · même séance | Catalyst Center, `POST /dna/system/api/v1/auth/token` dans Postman | `401 Unauthorized`. Aucun jeton Cisco obtenu. | Poursuivre l’inventaire et la supervision sur les réponses du plan B. |
-| 27/12/2026 · 17 h 35 à 17 h 40 | Catalyst 8000v Always On, GET du nom, des interfaces puis de `/restconf` sur HTTPS 443 | `404 Not Found`, corps HTML pour les trois lectures. | Aucune configuration reçue. Utiliser les fichiers RESTCONF fournis. |
-| 27/12/2026 · 17 h 43 à 17 h 45 | Tests TCP et ouverture SSH | Port 830, `TcpTestSucceeded : False`. Port 22, `TcpTestSucceeded : True`. SSH présente la clé d’hôte. | NETCONF inaccessible depuis ce poste pendant le test. L’invite SSH ne démontre pas une connexion authentifiée. |
-| 27/12/2026 · 20 h 42 | Catalyst Center Always On, [nouvelle réservation](captures/N1/03-catalyst-2042.webp) | `Authentication failed` dans I/O → Quick Access. | Même message que dans l’après-midi. Le portail signale un échec sans en préciser la cause. |
-| 27/12/2026 · 20 h 45 | Catalyst Center, [inventaire.py en mode DEVNET](captures/N1/04-inventaire-tls.webp) | `Certificat TLS non validé. Vérifie le nom et le certificat du labo.` | Arrêt avant l’authentification HTTP. Aucun inventaire distant récupéré. Le 401 Postman correspond à un autre essai. |
-
-Le 27/12/2026, la [réservation ACI Simulator Always On](captures/N4/00-reservation.webp) apparaît active avec le statut `OK` dans I/O. Cette étape confirme le lancement du laboratoire. J’ai ensuite ouvert System → Dashboard. Edge affichait « Not secure ». Lors du contrôle suivant, Python a refusé le certificat. La consultation du tableau de bord ne confirme ni l’accès API ni la création du tenant.
-
-**27/12/2026 · ACI Simulator, contrôle HTTPS depuis mon poste.** J’ai lancé un GET sans identifiants sur `https://sandboxapicdc.cisco.com/` avec Python Requests. Extrait du terminal, sans le chemin utilisateur :
-
-```text
-ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1032)
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+cp .env.exemple .env
 ```
 
-La négociation TLS a échoué avant toute réponse HTTP. Cette vérification concernait la racine du site. Elle ne teste pas le mot de passe, les droits d’écriture ou la disponibilité de l’API après authentification. J’ai conservé la vérification TLS et distingué les opérations locales des observations dans le navigateur.
+Le fichier `.env` est privé et exclu de Git. Ne publiez aucun mot de passe, jeton, cookie ou identifiant de session.
 
-**27/12/2026 · ACI Simulator, connexion via Postman.** La [requête POST vers `/api/aaaLogin.json`](captures/N4/00d-postman-tls.webp) s’est arrêtée avec le message `SSL Error: Self signed certificate`, vérification SSL activée. Aucun statut HTTP reçu. Je n’ai donc pas pu valider la connexion par API depuis ce poste. Le déploiement et la recréation sont illustrés par le plan B. La consultation du tableau de bord reste une observation réelle distincte.
+## Configuration et modes d’exécution
 
-Ces observations ne suffisent pas à identifier la cause du refus ni à conclure à une panne générale. Le bandeau qui cite Secure Firewall Management Center concerne un autre service.
+Le modèle `.env.exemple` privilégie le plan B : `ETUDIANT=E59`, `PLAN_B=1`, `VERIFIER_TLS=1` et `ECRITURES` vide. Les données de référence sont conservées dans [planb/](planb/). Ce mode ne valide ni les identifiants Cisco ni la disponibilité d’un équipement.
 
-**27/12/2026 · vers 22 h 25 · ACI, déploiement réussi.** Avec `VERIFIER_TLS=0`, réglage prévu par le kit pour la sandbox, le POST a renvoyé HTTP 200 et les cinq objets ont été relus. Le tenant est [visible dans l’APIC](captures/N4/05-reel-liste.png).
+Pour un essai DevNet, renseigner les paramètres d’accès dans le fichier local `.env` : `DNAC_URL`, `APIC_URL`, `XE_HOST` et les identifiants associés. Conserver `VERIFIER_TLS=1) par défaut. La valeur `VERIFIER_TLS=0` n’est prévue que pour les sandboxes à certificat autosigné. Les écritures doivent rester désactivées tant que l’accès, l’état initial et l’autorisation de modification ne sont pas confirmés.
 
-## Objets réservés à E59 et nettoyage
+## Commandes utiles
 
-Seuls `Loopback159` (`10.100.59.1/32`) et le tenant `Atlas-E59` sont prévus. Après chaque écriture, relire l’état. En fin de séance, retirer uniquement les objets personnels et vérifier leur absence.
+| Besoin | Commande |
+|---|---|
+| Afficher l’aide de l’outil | `python atlas.py --help` |
+| Générer l’inventaire | `python inventaire.py` ou `python atlas.py inventaire` |
+| Générer le rapport de santé | `python sante.py` ou `python atlas.py sante` |
+| Lire l’état des deux ressources | `python atlas.py etat` |
+| Déployer les ressources manquantes | `python atlas.py deployer` |
+| Nettoyer les ressources du projet | `python atlas.py nettoyer` |
+| Lancer les tests hors ligne | `python -m unittest discover -b -v` |
+| Exécuter le contrôle local complet | `python outils/verifier_local.py` |
+| Vérifier le refus HTTP et l’idempotence | `python outils/preuve_locale.py` |
 
-| Séance | Périmètre | Résultat |
-|---|---|---|
-| 27/12/2026 | Catalyst Center et IOS XE, essais DevNet | Aucune création observée. Aucune suppression envoyée. |
-| 27/12/2026 | ACI, sandbox réelle | Tenant `Atlas-E59` [déployé](captures/N4/03-reel-deploiement.png) et [relu](captures/N4/04-reel-verification.png). Je l’ai ensuite supprimé ; la suppression n’a pas de capture jointe. |
-| 27/12/2026 | Simulation E59, copie de test | Après nettoyage, la Loopback et le tenant sont absents. Un second nettoyage ne provoque aucune erreur. |
-| 27/12/2026 | Mon poste, plan B | Après la relance, les deux objets sont conformes. Après nettoyage, le routeur et le datacenter indiquent chacun « absent ». |
+Le contrôle local complet travaille dans un répertoire temporaire, impose le plan B et ne copie pas le fichier `.env`. Il ne modifie ni la sandbox ni l’état de travail du simulateur principal.
 
-## Sources et méthode
+## Captures et documentation
 
-J’ai exécuté les six niveaux en plan B sur mon ordinateur avec les données du kit étudiant. J’ai conservé mes captures et distingué les résultats locaux de mes essais sur Cisco. ChatGPT et Codex m’ont aidée à développer les scripts, à préparer les tests et à structurer les réponses et les preuves.
+- [Captures N0 — Postman](captures/N0/)
+- [Captures N1 — Inventaire](captures/N1/)
+- [Captures N2 — Supervision](captures/N2/)
+- [Captures N3 — IOS XE](captures/N3/)
+- [Captures N4 — ACI/APIC](captures/N4/)
+- [Captures N5 — Orchestration et tests](captures/N5/)
+- [Carnet de réponses](REPONSES.md)
+- [Matrice de conformité](CONFORMITE.md)
+- [Déroulé de la démonstration](captures/N5/demonstration.md)
+
+La vidéo de démonstration de cinq minutes sur les sandboxes reste à réaliser. Si les accès ne sont pas disponibles, toute présentation en plan B doit être annoncée comme une simulation et faire l’objet de l’accord de l’enseignant.
+
+## Transparence
+
+J’ai réalisé les manipulations décrites dans les journaux et les preuves disponibles. Les opérations non accessibles sur les sandboxes ont été vérifiées à l’aide du plan B, sans présenter ces simulations comme des exécutions réelles. ChatGPT et Codex m’ont assistée pour le développement des scripts, la préparation des tests et la structuration de la documentation.
