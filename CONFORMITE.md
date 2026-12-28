@@ -10,7 +10,7 @@ L’énoncé de douze pages fixe le rendu individuel au **30 décembre 2026**. L
 | 1 · p. 3–5 · 3 pts | [inventaire.py](inventaire.py) expose jeton, lire et equipements. Cinq colonnes, export CSV séparé par des points-virgules et gestion des erreurs | [Terminal, Excel et CSV](captures/N1/). [Message HTTP 401 simulé](captures/N5/05-cycle-local.webp) vérifié sur mon poste. [Exécution personnelle en mode DEVNET](captures/N1/04-inventaire-tls.webp) interrompue par le contrôle TLS. L’inventaire en ligne et le refus avec un mot de passe volontairement erroné ne sont pas démontrés. |
 | 2 · p. 5–6 · 3 pts | [sante.py](sante.py) réutilise l’inventaire, lit les trois ressources, gère −1, trie les incidents actifs et applique les trois critères d’alerte | [Rapport de santé et second rapport](captures/N2/) aux seuils 80 et 100. Score 75, 57 clients, un équipement injoignable et deux incidents urgents. |
 | 3 · p. 6–7 · 4 pts | [routeur.py](routeur.py) calcule le nom et l’IP. Lecture, PUT limité à E59, vérification, get-config filtré, suppression répétable. Les quatre premières actions sont enchaînées par défaut. | [Avant, après et suppression](captures/N3/). Les codes 201 et 204 et l’adaptation XML sont simulés. Aucune sortie CLI réelle. L’interface de gestion reste hors du périmètre d’écriture. |
-| 4 · p. 7–9 · 4 pts | [datacenter.py](datacenter.py) prévoit session et cookie, liste, modèle complet en un POST, relecture et suppression. VRF, BD, sous-réseau 10.159.1.1/24, profil, EPG web et db, contrat et filtre TCP 5432 | [Déploiement et recréation](captures/N4/) en local. Le tableau de bord et la recherche initiale sont documentés ; les vues du tenant après création puis recréation manquent. Le refus TLS côté client est documenté dans le README. |
+| 4 · p. 7–9 · 4 pts | [datacenter.py](datacenter.py) : session, liste, modèle complet en un POST, relecture et suppression | Réel : [déploiement HTTP 200](captures/N4/03-reel-deploiement.png), [relecture des cinq objets](captures/N4/04-reel-verification.png), [liste des tenants](captures/N4/05-reel-liste.png) et [arbre du tenant](captures/N4/06-reel-arbre.png). Suppression et recréation démontrées en plan B. |
 | 5 · p. 9–10 · 2 pts | [atlas.py](atlas.py) propose les cinq commandes et l’aide. Contrôle avant écriture, relecture, deuxième déploiement et nettoyage répétable | [Relance, nettoyage et tests](captures/N5/). [Cycle complet en plan B](captures/N5/05-cycle-local.webp) avec 2 écritures au premier déploiement, 0 à la relance et 2 au nettoyage. La vidéo sur sandbox réelle reste à produire. |
 | Qualité · p. 2 et 10 · 2 pts | Installation, commandes, modèle de configuration, secrets exclus, objets personnels et nettoyage | [Contrôles Git](captures/N5/03-git.webp). Un commit par niveau. Absence finale constatée en simulation uniquement. Aucune création réelle documentée. |
 
@@ -26,13 +26,13 @@ Chaque numéro renvoie à la même rubrique dans [REPONSES.md](REPONSES.md).
 | 1.1 à 1.4 | Délai, raise_for_status, .env, certificat TLS | Quatre réponses techniques. |
 | 2.1 à 2.3 | Structures JSON, nombre d’appels et optimisation, comparaison SNMP | Trois réponses. Cinq appels théoriques en ligne, zéro en plan B. |
 | 3.1 à 3.4 | Deux PUT, PUT/PATCH/POST, YANG et CLI | 3.1 et 3.3 illustrées hors ligne. Pour 3.4, seule l’invite SSH est attestée. |
-| 4.1 à 4.4 | Relance, contrat, interface APIC et intention | 4.1 repose sur la simulation. 4.3 donne les correspondances attendues, sans vue du tenant. |
+| 4.1 à 4.4 | Relance, contrat, interface APIC et intention | 4.1 repose sur la simulation. 4.3 donne les correspondances ; le tenant est visible dans l’interface. |
 
 ## Justification du plan B
 
 - **Catalyst Center** — Réservation active, échec dans I/O et 401 pendant la demande de jeton. L’accès était bloqué lors des essais. La cause reste indéterminée.
 - **IOS XE** — Trois lectures RESTCONF ont reçu 404. Le test TCP 830 a échoué. L’énoncé permet explicitement le plan B pour NETCONF dans ce cas. Le port 22 accessible ne démontre pas une session SSH authentifiée.
-- **ACI** — Le tableau de bord web et la recherche initiale sont documentés. Le 27/12/2026, Python puis [Postman sur la requête de connexion](captures/N4/00d-postman-tls.webp) ont refusé le certificat autosigné. Voir le [journal](README.md#journal-des-indisponibilités). Cet obstacle côté client ne démontre pas une panne générale de l’APIC. La création et la recréation restent à vérifier sur le service réel.
+- **ACI** — Python et Postman ont d’abord refusé le certificat autosigné ([journal](README.md#journal-des-indisponibilités)). Le déploiement a ensuite réussi sur le service réel avec la vérification désactivée. La recréation dans l’interface réelle n’est pas documentée.
 - **Démonstration** — La page 10 demande la sandbox réelle. Si elle reste inaccessible, demander au formateur si une démonstration mixte ou locale documentée convient avant d’enregistrer.
 
 ## Historique et bonus

@@ -89,7 +89,7 @@ L’adresse et le compte de la réservation changent indépendamment du code. Le
 
 ### 1.4 — Quel risque présente verify=False ?
 
-Désactiver la vérification du certificat empêche de confirmer l’identité du serveur. Une connexion chiffrée pourrait alors aboutir chez un intermédiaire et lui transmettre le mot de passe ou le jeton. Les appels HTTPS du projet exigent `VERIFIER_TLS=1`.
+Désactiver la vérification du certificat empêche de confirmer l’identité du serveur. Une connexion chiffrée pourrait alors aboutir chez un intermédiaire et lui transmettre le mot de passe ou le jeton. Le projet garde `VERIFIER_TLS=1` par défaut. La valeur 0 est réservée aux sandboxes à certificat autosigné, comme dans le kit.
 
 ### Contrôle de l’export
 
@@ -177,7 +177,7 @@ L’EPG **web** consomme le contrat `web-vers-db` via `fvRsCons`. L’EPG **db**
 
 ### 4.3 — Comment rapprocher l’interface APIC du JSON ?
 
-Le tableau indique les correspondances attendues à vérifier dans l’interface. J’ai ouvert le [tableau de bord APIC](captures/N4/00b-tableau-apic.webp). Il montre l’état général du système. Le 27 décembre, avant le déploiement, la [recherche d’Atlas-E59](captures/N4/00c-recherche-initiale.webp) dans Tenants a affiché « No matching objects found ». Il reste à observer l’arbre du tenant après création et recréation.
+Le tableau indique les correspondances attendues à vérifier dans l’interface. J’ai ouvert le [tableau de bord APIC](captures/N4/00b-tableau-apic.webp). Il montre l’état général du système. Le 27 décembre, avant le déploiement, la [recherche d’Atlas-E59](captures/N4/00c-recherche-initiale.webp) dans Tenants a affiché « No matching objects found ». Après le déploiement réel, j’ai retrouvé le tenant dans la [liste](captures/N4/05-reel-liste.png) et son [arbre](captures/N4/06-reel-arbre.png).
 
 | Objet du modèle | Élément à retrouver dans le tenant Atlas-E59 |
 |---|---|

@@ -56,12 +56,10 @@ def requete(client, methode, adresse, **options):
     verifier_code()
     if PLAN_B:
         raise SystemExit("Aucun appel distant en plan B.")
-    if not VERIFIER_TLS:
-        raise SystemExit("Cette aide attend VERIFIER_TLS=1 et un certificat de confiance.")
     if not adresse.startswith("https://"):
         raise SystemExit("HTTPS attendu.")
     try:
-        r = client.request(methode, adresse, verify=True, timeout=DELAI,
+        r = client.request(methode, adresse, verify=VERIFIER_TLS, timeout=DELAI,
                            allow_redirects=False, **options)
         if 300 <= r.status_code < 400:
             raise SystemExit("Redirection HTTP : vérifie l’adresse de l’API.")

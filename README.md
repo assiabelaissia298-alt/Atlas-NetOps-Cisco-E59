@@ -7,9 +7,9 @@ Le campus, le routeur de site et le datacenter sont les trois périmètres du pr
 
 J’ai exécuté les six niveaux en plan B sur mon poste. Le cas le plus parlant est celui du commutateur **atlas-acc-02**. L’inventaire le signale comme injoignable et l’incident P1 reprend son adresse. La supervision permet donc de passer d’une liste à une priorité d’intervention.
 
-[33 pièces de preuve classées](captures/README.md) · [Conformité à l’énoncé](CONFORMITE.md) · [Sécurité et portée des preuves](SECURITE_ET_PREUVES.md) · [Guide de la vidéo](captures/N5/demonstration.md)
+[37 pièces de preuve classées](captures/README.md) · [Conformité à l’énoncé](CONFORMITE.md) · [Sécurité et portée des preuves](SECURITE_ET_PREUVES.md) · [Guide de la vidéo](captures/N5/demonstration.md)
 
-**Périmètre des résultats.** Mes essais réels ont rencontré des erreurs sur Catalyst Center et IOS XE. Sur ACI, l’interface web était accessible, mais Python et Postman ont refusé le certificat TLS. Les créations, suppressions et relectures présentées ici sont locales. La suite complète de 16 tests automatisés réussit en local. Une capture antérieure documente séparément l’exécution initiale de 10 tests pytest et 3 sous-tests ; elle ne doit pas être confondue avec la suite complète.
+**Périmètre des résultats.** Sur ACI, le tenant `Atlas-E59` a été déployé et relu sur la sandbox réelle le 27/12/2026 : [déploiement HTTP 200](captures/N4/03-reel-deploiement.png), [relecture des cinq objets](captures/N4/04-reel-verification.png), [liste des tenants](captures/N4/05-reel-liste.png) et [arbre du tenant](captures/N4/06-reel-arbre.png). La suppression et la recréation sont illustrées en plan B. Catalyst Center et IOS XE ont renvoyé des erreurs ; leurs résultats sont en plan B. Les 16 tests automatisés réussissent en local.
 
 ## Vérification rapide sur un poste déjà équipé
 
@@ -41,7 +41,7 @@ Sous Linux ou macOS, utiliser `python3 -m venv venv`, `source venv/bin/activate`
 
 Le modèle démarre en lecture locale avec `ETUDIANT=E59`, `PLAN_B=1`, `VERIFIER_TLS=1` et `ECRITURES` vide. Le plan B lit les réponses enregistrées dans [planb/](planb/). Il ne valide ni les identifiants Cisco ni la disponibilité d’un équipement.
 
-En mode DevNet (`PLAN_B=0`), renseigner uniquement dans `.env` les adresses HTTPS `DNAC_URL` et `APIC_URL`, le nom d’hôte `XE_HOST` sans protocole et les identifiants des sessions actives. Conserver la vérification TLS. Vérifier que `git check-ignore .env` renvoie `.env`. Ne jamais publier les mots de passe, cookies ou jetons de session.
+En mode DevNet (`PLAN_B=0`), renseigner uniquement dans `.env` les adresses HTTPS `DNAC_URL` et `APIC_URL`, le nom d’hôte `XE_HOST` sans protocole et les identifiants des sessions actives. Garder `VERIFIER_TLS=1` par défaut. Le kit prévoit `VERIFIER_TLS=0` pour les seules sandboxes à certificat autosigné. Vérifier que `git check-ignore .env` renvoie `.env`. Ne jamais publier les mots de passe, cookies ou jetons de session.
 
 ## Parcours et résultats
 
@@ -51,7 +51,7 @@ En mode DevNet (`PLAN_B=0`), renseigner uniquement dans `.env` les adresses HTTP
 | 1 · Inventaire | `python inventaire.py` | [CSV d’inventaire](captures/N1/inventaire.csv) issu des données du plan B et [contrôle des erreurs](captures/N1/controle-local.md). |
 | 2 · Supervision | `python sante.py` | [Rapport de santé](captures/N2/rapport_sante.md) issu des données du plan B : score 75, 57 clients, trois incidents actifs. [Essai au seuil 100](captures/N2/seuil-100.md). |
 | 3 · IOS XE | `python routeur.py lire` | [Trois lectures HTTP 404](captures/N3/) sur DevNet. [Cycle de la Loopback](captures/N3/essai-local.md) testé localement. |
-| 4 · ACI | `python datacenter.py lister` | [Simulation du tenant et de sa recréation](captures/N4/essai-local.md). [Tableau de bord APIC](captures/N4/00b-tableau-apic.webp) ouvert. [Recherche initiale sans résultat](captures/N4/00c-recherche-initiale.webp). Les vues du tenant après création et recréation dans l’interface APIC restent manquantes. |
+| 4 · ACI | `python datacenter.py lister` | Réel : [déploiement HTTP 200](captures/N4/03-reel-deploiement.png), [relecture des cinq objets](captures/N4/04-reel-verification.png), [liste des tenants](captures/N4/05-reel-liste.png) et [arbre du tenant](captures/N4/06-reel-arbre.png). [Suppression et recréation simulées](captures/N4/essai-local.md). |
 | 5 · Orchestration | `python atlas.py -h` | [Deux déploiements et nettoyage simulés](captures/N5/essai-local.md) · [Vidéo à préparer](captures/N5/demonstration.md). |
 
 - N0 · [Réservation](captures/N0/07-reservation.webp) · [POST 401](captures/N0/08-refus.webp) · [Inventaire local](captures/N0/03-inventaire.webp) · [401 volontaire](captures/N0/04-sans-jeton.webp)
@@ -83,7 +83,7 @@ Les écritures réelles nécessitent une réservation autorisée, des lectures v
 
 En local, `python datacenter.py` liste les tenants, applique le modèle complet et le relit. Les actions disponibles sont `lister`, `deployer`, `verifier` et `supprimer`. Le test de recréation enchaîne suppression, déploiement et vérification avant le nettoyage final. Le script contrôle le nom et la description du tenant, les cinq objets principaux et les relations du modèle.
 
-La réservation ACI est active et le portail APIC est consultable dans le navigateur. La recherche initiale ne trouve pas Atlas-E59. Le test API Python/Postman est bloqué par la validation du certificat autosigné avant authentification. Les commandes `datacenter.py` affichent explicitement `[SIMULATION LOCALE]` et `POST simulé` : les cinq objets, la relance et le nettoyage sont donc validés en plan B, pas comme écritures APIC réelles. Le dépôt ne contient pas de capture APIC post-déploiement ; aucune création réelle du tenant n’est revendiquée.
+Après les refus TLS décrits dans le journal, le déploiement a réussi sur la sandbox avec la vérification du certificat désactivée, comme le prévoit le kit. Ce réglage ne garantit pas l’identité du serveur et ne convient pas à la production. Preuves : [déploiement HTTP 200](captures/N4/03-reel-deploiement.png), [relecture des cinq objets](captures/N4/04-reel-verification.png), [liste des tenants](captures/N4/05-reel-liste.png) et [arbre du tenant](captures/N4/06-reel-arbre.png).
 
 ### Outil unique et tests
 

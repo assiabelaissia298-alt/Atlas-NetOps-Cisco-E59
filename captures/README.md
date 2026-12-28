@@ -1,6 +1,6 @@
 # Atlas E59 · Mes captures
 
-Le dossier contient **33 pièces visuelles** réparties entre les six niveaux. Les fichiers de données et rapports sous N1 et N2 sont des copies de preuve issues du plan B, pas des captures d’équipements réels. La preuve finale de 16 tests est conservée sous forme de [transcription expurgée](N5/06-pytest-final.md). La capture source affichait un chemin Windows personnel ; elle a été retirée plutôt que masquée par un calque réversible.
+Le dossier contient **37 pièces visuelles** réparties entre les six niveaux. Les fichiers de données et rapports sous N1 et N2 sont des copies de preuve issues du plan B, pas des captures d’équipements réels. La preuve finale de 16 tests est conservée sous forme de [transcription expurgée](N5/06-pytest-final.md). La capture source affichait un chemin Windows personnel ; elle a été retirée plutôt que masquée par un calque réversible.
 
 J’ai exécuté les six niveaux sur mon ordinateur en plan B. Les captures des 26 et 27 décembre 2026 distinguent les échanges avec Cisco des réponses d’entraînement. Les recadrages et les masques protègent les données d’accès et les chemins personnels. Les fichiers Markdown d’essai dans les sous-dossiers proviennent d’une vérification hors ligne séparée.
 
@@ -201,9 +201,9 @@ Les quatre premières preuves concernent les essais réels. Les suivantes prése
 
 </details>
 
-Le [journal du 27 décembre](../README.md#journal-des-indisponibilités) reproduit l’erreur TLS transmise sous forme de texte lors du contrôle Python. La réservation ACI est active et l’interface web APIC est consultable. Cela atteste l’accès au portail, pas une création du tenant par API.
+Le [journal du 27 décembre](../README.md#journal-des-indisponibilités) reproduit l’erreur TLS transmise sous forme de texte lors du contrôle Python. La réservation ACI est active et l’interface web APIC est consultable. Le déploiement réel est venu ensuite : [déploiement](N4/03-reel-deploiement.png) · [relecture](N4/04-reel-verification.png) · [liste des tenants](N4/05-reel-liste.png) · [arbre](N4/06-reel-arbre.png). Chemin masqué et avertissements TLS retirés par recadrage sur les deux premières.
 
-Dans le plan B local, le tenant E59 est ajouté aux six exemples, puis supprimé et recréé. Le terminal affiche explicitement « POST simulé ». La recherche APIC initiale ne trouve pas Atlas-E59 ; aucune capture APIC post-déploiement ne figure dans ce dépôt. Les vues du tenant après création et recréation ne sont donc pas revendiquées comme preuves réelles.
+Dans le plan B local, le tenant E59 est ajouté aux six exemples, puis supprimé et recréé. Le terminal affiche « POST simulé ». La recréation réelle n’est pas documentée.
 
 <details>
 <summary>Liste, déploiement et contrôle du tenant · Screenshot 2026-12-27 184947.webp</summary>
