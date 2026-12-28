@@ -1,6 +1,6 @@
 # Atlas E59 · Mes captures
 
-Le dossier contient **37 pièces visuelles** réparties entre les six niveaux. Les fichiers de données et rapports sous N1 et N2 sont des copies de preuve issues du plan B, pas des captures d’équipements réels. La preuve finale de 16 tests est conservée sous forme de [transcription expurgée](N5/06-pytest-final.md). La capture source affichait un chemin Windows personnel ; elle a été retirée plutôt que masquée par un calque réversible.
+Le dossier contient **36 pièces visuelles** réparties entre les six niveaux. Les fichiers de données et rapports sous N1 et N2 sont des copies de preuve issues du plan B, pas des captures d’équipements réels. La preuve finale de 16 tests est conservée sous forme de [transcription expurgée](N5/06-pytest-final.md). La capture source affichait un chemin Windows personnel ; elle a été retirée plutôt que masquée par un calque réversible.
 
 J’ai exécuté les six niveaux sur mon ordinateur en plan B. Les captures des 26 et 27 décembre 2026 distinguent les échanges avec Cisco des réponses d’entraînement. Les recadrages et les masques protègent les données d’accès et les chemins personnels. Les fichiers Markdown d’essai dans les sous-dossiers proviennent d’une vérification hors ligne séparée.
 

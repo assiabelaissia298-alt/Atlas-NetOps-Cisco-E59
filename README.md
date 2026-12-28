@@ -7,7 +7,7 @@ Le campus, le routeur de site et le datacenter sont les trois périmètres du pr
 
 J’ai exécuté les six niveaux en plan B sur mon poste. Le cas le plus parlant est celui du commutateur **atlas-acc-02**. L’inventaire le signale comme injoignable et l’incident P1 reprend son adresse. La supervision permet donc de passer d’une liste à une priorité d’intervention.
 
-[37 pièces de preuve classées](captures/README.md) · [Conformité à l’énoncé](CONFORMITE.md) · [Guide de la vidéo](captures/N5/demonstration.md)
+[36 pièces de preuve classées](captures/README.md) · [Conformité à l’énoncé](CONFORMITE.md) · [Guide de la vidéo](captures/N5/demonstration.md)
 
 **Périmètre des résultats.** Sur ACI, le tenant `Atlas-E59` a été déployé et relu sur la sandbox réelle le 27/12/2026 : [déploiement HTTP 200](captures/N4/03-reel-deploiement.png), [relecture des cinq objets](captures/N4/04-reel-verification.png), [liste des tenants](captures/N4/05-reel-liste.png) et [arbre du tenant](captures/N4/06-reel-arbre.png). La suppression et la recréation sont illustrées en plan B. Catalyst Center et IOS XE ont renvoyé des erreurs ; leurs résultats sont en plan B. Les 16 tests automatisés réussissent en local.
 
