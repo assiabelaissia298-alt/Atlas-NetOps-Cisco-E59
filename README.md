@@ -7,9 +7,9 @@ Le campus, le routeur de site et le datacenter sont les trois périmètres du pr
 
 J’ai exécuté les six niveaux en plan B sur mon poste. Le cas le plus parlant est celui du commutateur **atlas-acc-02**. L’inventaire le signale comme injoignable et l’incident P1 reprend son adresse. La supervision permet donc de passer d’une liste à une priorité d’intervention.
 
-[36 pièces de preuve classées](captures/README.md) · [Conformité à l’énoncé](CONFORMITE.md) · [Guide de la vidéo](captures/N5/demonstration.md)
+[39 pièces de preuve classées](captures/README.md) · [Conformité à l’énoncé](CONFORMITE.md) · [Guide de la vidéo](captures/N5/demonstration.md)
 
-**Périmètre des résultats.** Sur ACI, le tenant `Atlas-E59` a été déployé et relu sur la sandbox réelle le 27/12/2026 : [déploiement HTTP 200](captures/N4/03-reel-deploiement.png), [relecture des cinq objets](captures/N4/04-reel-verification.png), [liste des tenants](captures/N4/05-reel-liste.png) et [arbre du tenant](captures/N4/06-reel-arbre.png). La suppression et la recréation sont illustrées en plan B. Catalyst Center et IOS XE ont renvoyé des erreurs ; leurs résultats sont en plan B. Les 16 tests automatisés réussissent en local.
+**Périmètre des résultats.** Sur ACI, le tenant `Atlas-E59` a été déployé et relu sur la sandbox réelle le 27/12/2026 : [déploiement HTTP 200](captures/N4/03-reel-deploiement.png), [relecture des cinq objets](captures/N4/04-reel-verification.png), [liste des tenants](captures/N4/05-reel-liste.png) et [arbre du tenant](captures/N4/06-reel-arbre.png). Le 29/12/2026, le cycle réel complet a suivi : [suppression puis recréation](captures/N4/07-reel-suppression-recreation.png), [tenant recréé dans l’APIC](captures/N4/08-reel-tenant-recree.png) et [nettoyage final](captures/N4/09-reel-nettoyage.png). Catalyst Center et IOS XE ont renvoyé des erreurs ; leurs résultats sont en plan B. Les 16 tests automatisés réussissent en local.
 
 ## Vérification rapide sur un poste déjà équipé
 
@@ -51,7 +51,7 @@ En mode DevNet (`PLAN_B=0`), renseigner uniquement dans `.env` les adresses HTTP
 | 1 · Inventaire | `python inventaire.py` | [CSV d’inventaire](captures/N1/inventaire.csv) issu des données du plan B et [contrôle des erreurs](captures/N1/controle-local.md). |
 | 2 · Supervision | `python sante.py` | [Rapport de santé](captures/N2/rapport_sante.md) issu des données du plan B : score 75, 57 clients, trois incidents actifs. [Essai au seuil 100](captures/N2/seuil-100.md). |
 | 3 · IOS XE | `python routeur.py lire` | [Trois lectures HTTP 404](captures/N3/) sur DevNet. [Cycle de la Loopback](captures/N3/essai-local.md) testé localement. |
-| 4 · ACI | `python datacenter.py lister` | Réel : [déploiement HTTP 200](captures/N4/03-reel-deploiement.png), [relecture des cinq objets](captures/N4/04-reel-verification.png), [liste des tenants](captures/N4/05-reel-liste.png) et [arbre du tenant](captures/N4/06-reel-arbre.png). [Suppression et recréation simulées](captures/N4/essai-local.md). |
+| 4 · ACI | `python datacenter.py lister` | Réel : [déploiement HTTP 200](captures/N4/03-reel-deploiement.png), [relecture des cinq objets](captures/N4/04-reel-verification.png), [liste des tenants](captures/N4/05-reel-liste.png) et [arbre du tenant](captures/N4/06-reel-arbre.png). Cycle réel du 29/12 : [suppression puis recréation](captures/N4/07-reel-suppression-recreation.png), [tenant recréé dans l’APIC](captures/N4/08-reel-tenant-recree.png) et [nettoyage final](captures/N4/09-reel-nettoyage.png). |
 | 5 · Orchestration | `python atlas.py -h` | [Deux déploiements et nettoyage simulés](captures/N5/essai-local.md) · [Vidéo de démonstration](https://drive.google.com/file/d/1IAhFQ7x6ZLNalQ25KxFEOBVZb2yH5GpD/view?usp=sharing). |
 
 - N0 · [Réservation](captures/N0/07-reservation.webp) · [POST 401](captures/N0/08-refus.webp) · [Inventaire local](captures/N0/03-inventaire.webp) · [401 volontaire](captures/N0/04-sans-jeton.webp)
@@ -118,7 +118,7 @@ ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verif
 
 La négociation TLS a échoué avant toute réponse HTTP. Cette vérification concernait la racine du site. Elle ne teste pas le mot de passe, les droits d’écriture ou la disponibilité de l’API après authentification. J’ai conservé la vérification TLS et distingué les opérations locales des observations dans le navigateur.
 
-**27/12/2026 · ACI Simulator, connexion via Postman.** La [requête POST vers `/api/aaaLogin.json`](captures/N4/00d-postman-tls.webp) s’est arrêtée avec le message `SSL Error: Self signed certificate`, vérification SSL activée. Aucun statut HTTP reçu. Je n’ai donc pas pu valider la connexion par API depuis ce poste. Le déploiement et la recréation sont illustrés par le plan B. La consultation du tableau de bord reste une observation réelle distincte.
+**27/12/2026 · ACI Simulator, connexion via Postman.** La [requête POST vers `/api/aaaLogin.json`](captures/N4/00d-postman-tls.webp) s’est arrêtée avec le message `SSL Error: Self signed certificate`, vérification SSL activée. Aucun statut HTTP reçu. Je n’ai donc pas pu valider la connexion par API depuis ce poste. À ce moment, le déploiement et la recréation étaient illustrés par le plan B. La consultation du tableau de bord reste une observation réelle distincte.
 
 Ces observations ne suffisent pas à identifier la cause du refus ni à conclure à une panne générale. Le bandeau qui cite Secure Firewall Management Center concerne un autre service.
 
@@ -131,7 +131,8 @@ Seuls `Loopback159` (`10.100.59.1/32`) et le tenant `Atlas-E59` sont prévus. Ap
 | Séance | Périmètre | Résultat |
 |---|---|---|
 | 27/12/2026 | Catalyst Center et IOS XE, essais DevNet | Aucune création observée. Aucune suppression envoyée. |
-| 27/12/2026 | ACI, sandbox réelle | Tenant `Atlas-E59` [déployé](captures/N4/03-reel-deploiement.png) et [relu](captures/N4/04-reel-verification.png). Je l’ai ensuite supprimé ; la suppression n’a pas de capture jointe. |
+| 27/12/2026 | ACI, sandbox réelle | Tenant `Atlas-E59` [déployé](captures/N4/03-reel-deploiement.png) et [relu](captures/N4/04-reel-verification.png). Je l’ai ensuite supprimé, sans capture à cette séance. |
+| 29/12/2026 | ACI, sandbox réelle | [suppression puis recréation](captures/N4/07-reel-suppression-recreation.png), [tenant recréé dans l’APIC](captures/N4/08-reel-tenant-recree.png) et [nettoyage final](captures/N4/09-reel-nettoyage.png). Aucun objet E59 ne reste après la relecture. |
 | 27/12/2026 | Simulation E59, copie de test | Après nettoyage, la Loopback et le tenant sont absents. Un second nettoyage ne provoque aucune erreur. |
 | 27/12/2026 | Mon poste, plan B | Après la relance, les deux objets sont conformes. Après nettoyage, le routeur et le datacenter indiquent chacun « absent ». |
 

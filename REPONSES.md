@@ -177,7 +177,7 @@ L’EPG **web** consomme le contrat `web-vers-db` via `fvRsCons`. L’EPG **db**
 
 ### 4.3 — Comment rapprocher l’interface APIC du JSON ?
 
-Le tableau indique les correspondances attendues à vérifier dans l’interface. J’ai ouvert le [tableau de bord APIC](captures/N4/00b-tableau-apic.webp). Il montre l’état général du système. Le 27 décembre, avant le déploiement, la [recherche d’Atlas-E59](captures/N4/00c-recherche-initiale.webp) dans Tenants a affiché « No matching objects found ». Après le déploiement réel, j’ai retrouvé le tenant dans la [liste](captures/N4/05-reel-liste.png) et son [arbre](captures/N4/06-reel-arbre.png).
+Le tableau indique les correspondances attendues à vérifier dans l’interface. J’ai ouvert le [tableau de bord APIC](captures/N4/00b-tableau-apic.webp). Il montre l’état général du système. Le 27 décembre, avant le déploiement, la [recherche d’Atlas-E59](captures/N4/00c-recherche-initiale.webp) dans Tenants a affiché « No matching objects found ». Après le déploiement réel, j’ai retrouvé le tenant dans la [liste](captures/N4/05-reel-liste.png) et son [arbre](captures/N4/06-reel-arbre.png). Le 29 décembre, après suppression et redéploiement, il est [revenu dans la liste](captures/N4/08-reel-tenant-recree.png).
 
 | Objet du modèle | Élément à retrouver dans le tenant Atlas-E59 |
 |---|---|
